@@ -51,15 +51,15 @@
                 @if ($todayWorkout && $todayWorkout->day_type !== 'rest' && $todayWorkout->workoutDayExercises->isNotEmpty())
                     <ul class="mt-5 divide-y divide-gray-100">
                         @foreach ($todayWorkout->workoutDayExercises as $plan)
-                            <li class="flex items-center justify-between gap-4 py-3">
-                                <div class="flex items-center gap-3">
-                                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gray-100 text-xs font-semibold text-gray-500">{{ $plan->order }}</span>
-                                    <div>
-                                        <p class="font-medium text-gray-900">{{ $plan->exercise->name }}</p>
-                                        <p class="text-xs text-gray-500">{{ $plan->exercise->muscle_group }} · {{ $plan->exercise->equipment }}</p>
-                                    </div>
+                            <li class="flex items-center gap-4 py-3">
+                                <x-exercise-thumb :exercise="$plan->exercise" class="h-12 w-12 rounded-xl" />
+                                <div class="min-w-0 flex-1">
+                                    <p class="font-medium text-gray-900">
+                                        <span class="mr-1 text-xs font-semibold text-gray-400">{{ $plan->order }}.</span>{{ $plan->exercise->name }}
+                                    </p>
+                                    <p class="text-xs text-gray-500">{{ $plan->exercise->muscle_group }} · {{ $plan->exercise->equipment }}</p>
                                 </div>
-                                <span class="shrink-0 text-sm text-gray-600">{{ $plan->target_sets }} set{{ $plan->target_sets > 1 ? 's' : '' }} × {{ $plan->target_reps }}</span>
+                                <span class="shrink-0 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">{{ $plan->target_sets }} × {{ $plan->target_reps }}</span>
                             </li>
                         @endforeach
                     </ul>

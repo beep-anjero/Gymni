@@ -41,9 +41,12 @@
 
             <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 px-6 py-4">
-                    <div>
-                        <h2 class="font-semibold text-gray-900">{{ $exercise->name }}</h2>
-                        <p class="text-xs text-gray-500">{{ $exercise->muscle_group }} · {{ $exercise->equipment }}</p>
+                    <div class="flex items-center gap-3">
+                        <x-exercise-thumb :exercise="$exercise" class="h-12 w-12 rounded-xl" />
+                        <div>
+                            <h2 class="font-semibold text-gray-900">{{ $exercise->name }}</h2>
+                            <p class="text-xs text-gray-500">{{ $exercise->muscle_group }} · {{ $exercise->equipment }}</p>
+                        </div>
                     </div>
                     <span class="text-sm text-gray-600">{{ $setCount }} set{{ $setCount > 1 ? 's' : '' }} × {{ $firstTarget }}</span>
                 </div>

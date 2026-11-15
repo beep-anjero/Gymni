@@ -42,18 +42,18 @@
                 @if ($day->workoutDayExercises->isNotEmpty())
                     <ul class="divide-y divide-gray-100">
                         @foreach ($day->workoutDayExercises as $plan)
-                            <li class="flex items-center justify-between gap-4 px-6 py-3">
-                                <div class="flex min-w-0 items-center gap-3">
-                                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gray-100 text-xs font-semibold text-gray-500">{{ $plan->order }}</span>
-                                    <div class="min-w-0">
-                                        <p class="truncate font-medium text-gray-900">{{ $plan->exercise->name }}</p>
-                                        <p class="truncate text-xs text-gray-500">{{ $plan->exercise->muscle_group }} · {{ $plan->exercise->equipment }}</p>
-                                    </div>
+                            <li class="flex items-center gap-4 px-6 py-3">
+                                <x-exercise-thumb :exercise="$plan->exercise" class="h-12 w-12 rounded-xl" />
+                                <div class="min-w-0 flex-1">
+                                    <p class="truncate font-medium text-gray-900">
+                                        <span class="mr-1 text-xs font-semibold text-gray-400">{{ $plan->order }}.</span>{{ $plan->exercise->name }}
+                                    </p>
+                                    <p class="truncate text-xs text-gray-500">{{ $plan->exercise->muscle_group }} · {{ $plan->exercise->equipment }}</p>
                                 </div>
                                 <div class="shrink-0 text-right">
-                                    <p class="text-sm font-medium text-gray-700">{{ $plan->target_sets }} × {{ $plan->target_reps }}</p>
+                                    <span class="inline-flex rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">{{ $plan->target_sets }} × {{ $plan->target_reps }}</span>
                                     @if ($plan->rest_seconds > 0)
-                                        <p class="text-xs text-gray-400">{{ $plan->rest_seconds }}s rest</p>
+                                        <p class="mt-1 text-xs text-gray-400">{{ $plan->rest_seconds }}s rest</p>
                                     @endif
                                 </div>
                             </li>

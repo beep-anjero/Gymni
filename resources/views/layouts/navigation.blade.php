@@ -2,7 +2,6 @@
     $navItems = [
         ['name' => 'dashboard', 'label' => 'Dashboard', 'icon' => 'home'],
         ['name' => 'plan.index', 'label' => 'My Workout Plan', 'icon' => 'calendar'],
-        ['name' => 'exercises.index', 'label' => 'Exercise Library', 'icon' => 'book'],
         ['name' => 'workout.index', 'label' => 'Active Workout', 'icon' => 'play'],
         ['name' => 'history.index', 'label' => 'Workout History', 'icon' => 'clock'],
         ['name' => 'progress.index', 'label' => 'Progress', 'icon' => 'trending-up'],
