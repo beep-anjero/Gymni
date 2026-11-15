@@ -22,19 +22,30 @@
             @foreach ($exercises as $exercise)
                 <a href="{{ route('exercises.show', $exercise) }}"
                    x-show="q === '' || '{{ strtolower($exercise->name) }}'.includes(q.toLowerCase())"
-                   class="group rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:border-emerald-300 hover:shadow">
-                    <div class="flex items-start justify-between gap-3">
-                        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
-                            <x-icon name="dumbbell" class="h-5 w-5" />
-                        </div>
-                        <span class="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium
-                            {{ $exercise->difficulty === 'Beginner' ? 'bg-green-50 text-green-700' : ($exercise->difficulty === 'Intermediate' ? 'bg-amber-50 text-amber-700' : 'bg-red-50 text-red-700') }}">
-                            {{ $exercise->difficulty }}
-                        </span>
+                   class="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:border-emerald-300 hover:shadow">
+                    <div class="aspect-[4/3] w-full overflow-hidden bg-gray-100">
+                        @if ($exercise->image_path)
+                            <img src="{{ asset($exercise->image_path) }}"
+                                 alt="{{ $exercise->name }} — {{ $exercise->muscle_group }} exercise"
+                                 loading="lazy"
+                                 class="h-full w-full object-cover transition duration-300 group-hover:scale-105">
+                        @else
+                            <div class="flex h-full w-full items-center justify-center text-gray-300">
+                                <x-icon name="dumbbell" class="h-10 w-10" />
+                            </div>
+                        @endif
                     </div>
 
-                    <h2 class="mt-3 font-semibold text-gray-900 group-hover:text-emerald-700">{{ $exercise->name }}</h2>
-                    <p class="mt-1 text-sm text-gray-500">{{ $exercise->muscle_group }} · {{ $exercise->equipment }}</p>
+                    <div class="flex flex-1 flex-col p-5">
+                        <div class="flex items-start justify-between gap-3">
+                            <h2 class="font-semibold text-gray-900 group-hover:text-emerald-700">{{ $exercise->name }}</h2>
+                            <span class="inline-flex shrink-0 items-center rounded-full px-2.5 py-1 text-xs font-medium
+                                {{ $exercise->difficulty === 'Beginner' ? 'bg-green-50 text-green-700' : ($exercise->difficulty === 'Intermediate' ? 'bg-amber-50 text-amber-700' : 'bg-red-50 text-red-700') }}">
+                                {{ $exercise->difficulty }}
+                            </span>
+                        </div>
+                        <p class="mt-1 text-sm text-gray-500">{{ $exercise->muscle_group }} · {{ $exercise->equipment }}</p>
+                    </div>
                 </a>
             @endforeach
         </div>

@@ -14,6 +14,28 @@
 
     <div class="grid gap-6 lg:grid-cols-3">
         <div class="lg:col-span-2 space-y-6">
+            {{-- Demonstration image --}}
+            <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+                @if ($exercise->image_path)
+                    <img src="{{ asset($exercise->image_path) }}"
+                         alt="{{ $exercise->name }} — how to perform the {{ $exercise->name }} exercise"
+                         class="h-56 w-full object-cover sm:h-72 lg:h-80">
+                    @php($credit = config('exercise_images', [])[$exercise->image_path] ?? null)
+                    @if ($credit)
+                        <p class="border-t border-gray-100 px-4 py-2 text-xs text-gray-400">
+                            Image: {{ $credit['credit'] }} ({{ $credit['license'] }}), via Wikimedia Commons
+                        </p>
+                    @endif
+                @else
+                    <div class="flex h-56 w-full items-center justify-center bg-gray-50 sm:h-72 lg:h-80">
+                        <div class="text-center text-gray-300">
+                            <x-icon name="dumbbell" class="mx-auto h-12 w-12" />
+                            <p class="mt-2 text-sm text-gray-400">No demonstration image available</p>
+                        </div>
+                    </div>
+                @endif
+            </div>
+
             {{-- Setup --}}
             <section class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
                 <h2 class="flex items-center gap-2 text-base font-semibold text-gray-900">

@@ -240,8 +240,31 @@ class ExerciseSeeder extends Seeder
             ],
         ];
 
+        $imagePaths = [
+            'Chest Press Machine' => 'images/exercises/chest-press-machine.jpg',
+            'Lat Pulldown' => 'images/exercises/lat-pulldown.jpg',
+            'Seated Cable Row' => 'images/exercises/seated-cable-row.png',
+            'Shoulder Press Machine' => 'images/exercises/shoulder-press-machine.png',
+            'Leg Press' => 'images/exercises/leg-press.jpg',
+            'Seated Leg Curl' => 'images/exercises/seated-leg-curl.png',
+            'Leg Extension' => 'images/exercises/leg-extension.png',
+            'Standing Calf Raise' => 'images/exercises/standing-calf-raise.jpg',
+            'Treadmill Walk' => 'images/exercises/treadmill-walk.jpg',
+            'Full-Body Stretching' => 'images/exercises/full-body-stretching.jpg',
+            'Light Mobility Exercises' => 'images/exercises/light-mobility.jpg',
+            'Bodyweight Squats' => 'images/exercises/bodyweight-squats.jpg',
+            'Incline Push-ups' => 'images/exercises/incline-push-ups.jpg',
+            'Dumbbell Rows' => 'images/exercises/dumbbell-rows.jpg',
+            'Glute Bridges' => 'images/exercises/glute-bridges.png',
+            'Plank' => 'images/exercises/plank.jpg',
+            'Dead Bug' => null,
+            'Bird Dog' => 'images/exercises/bird-dog.jpg',
+            'Recovery Walk' => 'images/exercises/recovery-walk.jpg',
+        ];
+
         foreach ($exercises as $data) {
-            Exercise::firstOrCreate(['name' => $data['name']], $data);
+            $data['image_path'] = $imagePaths[$data['name']] ?? null;
+            Exercise::updateOrCreate(['name' => $data['name']], $data);
         }
     }
 }
