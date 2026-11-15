@@ -7,7 +7,7 @@
 
         <title>{{ config('app.name', 'Laravel') }}</title>
 
-        <link rel="icon" type="image/png" href="{{ asset('images/gymni-logo.png') }}">
+        <link rel="icon" type="image/png" href="{{ asset('images/gymni-logo.png') }}?v={{ filemtime(public_path('images/gymni-logo.png')) }}">
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
