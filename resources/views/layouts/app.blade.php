@@ -7,6 +7,8 @@
 
         <title>{{ config('app.name', 'FITTRACK') }}</title>
 
+        <link rel="icon" type="image/png" href="{{ asset('images/gymni-logo.png') }}">
+
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet" />
 
@@ -17,9 +19,8 @@
 
             <!-- Desktop sidebar -->
             <aside class="hidden lg:flex fixed inset-y-0 left-0 z-30 w-64 flex-col border-r border-gray-200 bg-white">
-                <div class="flex h-16 items-center gap-2 border-b border-gray-100 px-6">
-                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 font-bold text-white">F</span>
-                    <span class="text-lg font-bold text-gray-900">FITTRACK</span>
+                <div class="flex items-center gap-2 border-b border-gray-100 px-6 py-3">
+                    <x-gymni-logo width="130px" />
                 </div>
 
                 <nav class="flex-1 space-y-1 overflow-y-auto px-3 py-4">
@@ -33,11 +34,9 @@
 
             <!-- Mobile header -->
             <div class="lg:hidden sticky top-0 z-30 bg-white border-b border-gray-200">
-                <div class="flex h-16 items-center justify-between px-4">
-                    <div class="flex items-center gap-2">
-                        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 font-bold text-white">F</span>
-                        <span class="text-lg font-bold text-gray-900">FITTRACK</span>
-                    </div>
+                <div class="flex items-center justify-between px-4 py-3">
+                    <x-gymni-logo width="130px" />
+                </div>
 
                     <button @click="sidebarOpen = ! sidebarOpen"
                             class="inline-flex h-10 w-10 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100"
