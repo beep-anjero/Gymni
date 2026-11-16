@@ -13,6 +13,10 @@ Route::redirect('/', '/dashboard');
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/plan', [WorkoutPlanController::class, 'index'])->name('plan.index');
+    Route::post('/plan/days/{day}/exercises', [WorkoutPlanController::class, 'storeExercise'])->name('plan.exercises.store');
+    Route::patch('/plan/days/{day}/exercises/{plan}', [WorkoutPlanController::class, 'updateExercise'])->name('plan.exercises.update');
+    Route::delete('/plan/days/{day}/exercises/{plan}', [WorkoutPlanController::class, 'destroyExercise'])->name('plan.exercises.destroy');
+    Route::post('/plan/days/{day}/exercises/{plan}/move', [WorkoutPlanController::class, 'moveExercise'])->name('plan.exercises.move');
     Route::get('/workout', [WorkoutController::class, 'index'])->name('workout.index');
     Route::post('/workout/start', [WorkoutController::class, 'start'])->name('workout.start');
     Route::post('/workout/sets/{set}/complete', [WorkoutController::class, 'completeSet'])->name('workout.sets.complete');

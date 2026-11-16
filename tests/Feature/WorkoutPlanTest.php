@@ -1,0 +1,202 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Exercise;
+use App\Models\User;
+use App\Models\WorkoutDay;
+use Database\Seeders\ExerciseSeeder;
+use Database\Seeders\WorkoutPlanSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Tests\TestCase;
+
+class WorkoutPlanTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->seed([
+            ExerciseSeeder::class,
+            WorkoutPlanSeeder::class,
+        ]);
+    }
+
+    private function user(): User
+    {
+        return User::factory()->create();
+    }
+
+    public function test_plan_page_is_displayed(): void
+    {
+        $response = $this->actingAs($this->user())->get('/plan');
+
+        $response->assertOk();
+        $response->assertSee('My Workout Plan');
+        $response->assertSee('Edit day');
+    }
+
+    public function test_plan_requires_authentication(): void
+    {
+        $this->get('/plan')->assertRedirect('/login');
+    }
+
+    public function test_exercise_details_can_be_updated(): void
+    {
+        $monday = WorkoutDay::where('day_name', 'Monday')->first();
+        $plan = $monday->workoutDayExercises()->first();
+
+        $response = $this->actingAs($this->user())->patch(
+            "/plan/days/{$monday->id}/exercises/{$plan->id}",
+            [
+                'exercise_id' => $plan->exercise_id,
+                'target_sets' => 4,
+                'target_reps' => '8 reps',
+                'rest_seconds' => 120,
+            ]
+        );
+
+        $response->assertSessionHasNoErrors();
+
+        $plan->refresh();
+        $this->assertSame(4, $plan->target_sets);
+        $this->assertSame('8 reps', $plan->target_reps);
+        $this->assertSame(120, $plan->rest_seconds);
+    }
+
+    public function test_exercise_can_be_swapped(): void
+    {
+        $monday = WorkoutDay::where('day_name', 'Monday')->first();
+        $plan = $monday->workoutDayExercises()->first();
+        $legPress = Exercise::where('name', 'Leg Press')->first();
+
+        $response = $this->actingAs($this->user())->patch(
+            "/plan/days/{$monday->id}/exercises/{$plan->id}",
+            [
+                'exercise_id' => $legPress->id,
+                'target_sets' => $plan->target_sets,
+                'target_reps' => $plan->target_reps,
+                'rest_seconds' => $plan->rest_seconds,
+            ]
+        );
+
+        $response->assertSessionHasNoErrors();
+        $this->assertSame($legPress->id, $plan->fresh()->exercise_id);
+    }
+
+    public function test_duplicate_exercise_is_rejected(): void
+    {
+        $monday = WorkoutDay::where('day_name', 'Monday')->first();
+        $plan = $monday->workoutDayExercises()->first();
+        $latPulldown = Exercise::where('name', 'Lat Pulldown')->first();
+
+        $response = $this->actingAs($this->user())->patch(
+            "/plan/days/{$monday->id}/exercises/{$plan->id}",
+            [
+                'exercise_id' => $latPulldown->id,
+                'target_sets' => $plan->target_sets,
+                'target_reps' => $plan->target_reps,
+                'rest_seconds' => $plan->rest_seconds,
+            ]
+        );
+
+        $response->assertSessionHasErrors('exercise_id');
+        $this->assertNotSame($latPulldown->id, $plan->fresh()->exercise_id);
+    }
+
+    public function test_exercise_can_be_removed_and_orders_renumbered(): void
+    {
+        $monday = WorkoutDay::where('day_name', 'Monday')->first();
+        $first = $monday->workoutDayExercises()->orderBy('order')->first();
+
+        $response = $this->actingAs($this->user())->delete(
+            "/plan/days/{$monday->id}/exercises/{$first->id}"
+        );
+
+        $response->assertSessionHasNoErrors();
+
+        $this->assertDatabaseMissing('workout_day_exercises', ['id' => $first->id]);
+
+        $orders = $monday->workoutDayExercises()->orderBy('order')->pluck('order')->all();
+        $this->assertSame([1, 2, 3], $orders);
+    }
+
+    public function test_existing_exercise_can_be_added(): void
+    {
+        $tuesday = WorkoutDay::where('day_name', 'Tuesday')->first();
+        $plank = Exercise::where('name', 'Plank')->first();
+
+        $response = $this->actingAs($this->user())->post(
+            "/plan/days/{$tuesday->id}/exercises",
+            [
+                'action' => 'existing',
+                'exercise_id' => $plank->id,
+                'target_sets' => 2,
+                'target_reps' => '30 seconds',
+                'rest_seconds' => 45,
+            ]
+        );
+
+        $response->assertSessionHasNoErrors();
+
+        $this->assertDatabaseHas('workout_day_exercises', [
+            'workout_day_id' => $tuesday->id,
+            'exercise_id' => $plank->id,
+        ]);
+    }
+
+    public function test_new_exercise_can_be_created_with_image(): void
+    {
+        $monday = WorkoutDay::where('day_name', 'Monday')->first();
+
+        $response = $this->actingAs($this->user())->post(
+            "/plan/days/{$monday->id}/exercises",
+            [
+                'action' => 'new',
+                'name' => 'Bicep Curl',
+                'muscle_group' => 'Arms',
+                'equipment' => 'Dumbbells',
+                'target_sets' => 3,
+                'target_reps' => '10 reps',
+                'rest_seconds' => 60,
+                'image' => UploadedFile::fake()->image('bicep-curl.png'),
+            ]
+        );
+
+        $response->assertSessionHasNoErrors();
+
+        $exercise = Exercise::where('name', 'Bicep Curl')->first();
+
+        $this->assertNotNull($exercise);
+        $this->assertNotNull($exercise->image_path);
+
+        $this->assertDatabaseHas('workout_day_exercises', [
+            'workout_day_id' => $monday->id,
+            'exercise_id' => $exercise->id,
+        ]);
+
+        if ($exercise->image_path && file_exists(public_path($exercise->image_path))) {
+            unlink(public_path($exercise->image_path));
+        }
+    }
+
+    public function test_exercise_can_be_reordered(): void
+    {
+        $monday = WorkoutDay::where('day_name', 'Monday')->first();
+        $first = $monday->workoutDayExercises()->orderBy('order')->first();
+        $second = $monday->workoutDayExercises()->orderBy('order')->skip(1)->first();
+
+        $response = $this->actingAs($this->user())->post(
+            "/plan/days/{$monday->id}/exercises/{$first->id}/move",
+            ['direction' => 'down']
+        );
+
+        $response->assertSessionHasNoErrors();
+
+        $this->assertSame(2, $first->fresh()->order);
+        $this->assertSame(1, $second->fresh()->order);
+    }
+}
