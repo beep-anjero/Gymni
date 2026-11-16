@@ -152,10 +152,42 @@
 
                     <div x-show="adding" x-cloak class="mt-3 grid gap-4 lg:grid-cols-2">
 
+                        <form method="POST" action="{{ route('plan.exercises.store', $day) }}" enctype="multipart/form-data" class="rounded-xl border border-gray-200 bg-gray-50 p-4">
+                            @csrf
+                            <input type="hidden" name="action" value="new">
+                            <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">New exercise</p>
+                            <div class="grid gap-2">
+                                <input type="text" name="name" required placeholder="Exercise name (e.g. Bicep Curl)" value="{{ old('name') }}" class="w-full rounded-lg border-gray-300 text-sm">
+                                <div class="grid grid-cols-2 gap-2">
+                                    <input type="text" name="muscle_group" required placeholder="Muscle group (e.g. Arms)" value="{{ old('muscle_group') }}" class="w-full rounded-lg border-gray-300 text-sm">
+                                    <input type="text" name="equipment" required placeholder="Equipment (e.g. Dumbbells)" value="{{ old('equipment') }}" class="w-full rounded-lg border-gray-300 text-sm">
+                                </div>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <label class="text-xs font-medium text-gray-500">
+                                        Sets
+                                        <input type="number" name="target_sets" min="1" max="99" value="{{ old('target_sets', 2) }}" class="mt-1 w-full rounded-lg border-gray-300 text-sm">
+                                    </label>
+                                    <label class="text-xs font-medium text-gray-500">
+                                        Reps
+                                        <input type="text" name="target_reps" value="{{ old('target_reps', '10-12 reps') }}" class="mt-1 w-full rounded-lg border-gray-300 text-sm">
+                                    </label>
+                                    <label class="text-xs font-medium text-gray-500">
+                                        Rest (s)
+                                        <input type="number" name="rest_seconds" min="0" max="3600" value="{{ old('rest_seconds', 60) }}" class="mt-1 w-full rounded-lg border-gray-300 text-sm">
+                                    </label>
+                                </div>
+                                <label class="text-xs font-medium text-gray-500">
+                                    Image (optional)
+                                    <input type="file" name="image" accept="image/*" class="mt-1 block w-full text-xs text-gray-500 file:mr-3 file:rounded-lg file:border-0 file:bg-emerald-50 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-emerald-700 hover:file:bg-emerald-100">
+                                </label>
+                            </div>
+                            <button type="submit" class="mt-3 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-emerald-700">Create & add to {{ $day->day_name }}</button>
+                        </form>
+
                         <form method="POST" action="{{ route('plan.exercises.store', $day) }}" class="rounded-xl border border-gray-200 bg-gray-50 p-4">
                             @csrf
                             <input type="hidden" name="action" value="existing">
-                            <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">Add an existing exercise</p>
+                            <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">Or choose an existing exercise</p>
                             <select name="exercise_id" class="w-full rounded-lg border-gray-300 text-sm focus:border-emerald-500 focus:ring-emerald-500">
                                 <option value="">Choose an exercise…</option>
                                 @foreach ($exercises as $ex)
@@ -179,38 +211,6 @@
                                 </label>
                             </div>
                             <button type="submit" class="mt-3 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-emerald-700">Add to {{ $day->day_name }}</button>
-                        </form>
-
-                        <form method="POST" action="{{ route('plan.exercises.store', $day) }}" enctype="multipart/form-data" class="rounded-xl border border-gray-200 bg-gray-50 p-4">
-                            @csrf
-                            <input type="hidden" name="action" value="new">
-                            <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">Create a new exercise</p>
-                            <div class="grid gap-2">
-                                <input type="text" name="name" placeholder="Exercise name (e.g. Bicep Curl)" value="{{ old('name') }}" class="w-full rounded-lg border-gray-300 text-sm">
-                                <div class="grid grid-cols-2 gap-2">
-                                    <input type="text" name="muscle_group" placeholder="Muscle group (e.g. Arms)" value="{{ old('muscle_group') }}" class="w-full rounded-lg border-gray-300 text-sm">
-                                    <input type="text" name="equipment" placeholder="Equipment (e.g. Dumbbells)" value="{{ old('equipment') }}" class="w-full rounded-lg border-gray-300 text-sm">
-                                </div>
-                                <div class="grid grid-cols-3 gap-2">
-                                    <label class="text-xs font-medium text-gray-500">
-                                        Sets
-                                        <input type="number" name="target_sets" min="1" max="99" value="{{ old('target_sets', 2) }}" class="mt-1 w-full rounded-lg border-gray-300 text-sm">
-                                    </label>
-                                    <label class="text-xs font-medium text-gray-500">
-                                        Reps
-                                        <input type="text" name="target_reps" value="{{ old('target_reps', '10-12 reps') }}" class="mt-1 w-full rounded-lg border-gray-300 text-sm">
-                                    </label>
-                                    <label class="text-xs font-medium text-gray-500">
-                                        Rest (s)
-                                        <input type="number" name="rest_seconds" min="0" max="3600" value="{{ old('rest_seconds', 60) }}" class="mt-1 w-full rounded-lg border-gray-300 text-sm">
-                                    </label>
-                                </div>
-                                <label class="text-xs font-medium text-gray-500">
-                                    Exercise image (optional)
-                                    <input type="file" name="image" accept="image/*" class="mt-1 block w-full text-xs text-gray-500 file:mr-3 file:rounded-lg file:border-0 file:bg-emerald-50 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-emerald-700 hover:file:bg-emerald-100">
-                                </label>
-                            </div>
-                            <button type="submit" class="mt-3 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-emerald-700">Create & add</button>
                         </form>
                     </div>
                 </div>
