@@ -1,6 +1,6 @@
-# FITTRACK
+# Gymni
 
-A personal fitness companion built with Laravel. FITTRACK guides gym workouts, teaches equipment usage, records your performance, and tracks your progress — all in one private, single-user app.
+A personal fitness companion built with Laravel. Gymni guides gym workouts, teaches equipment usage, records your performance, and tracks your progress — all in one private, single-user app.
 
 ## Features
 
@@ -118,4 +118,4 @@ php artisan test
 
 ## Deployment
 
-FITTRACK is prepared for standard Laravel production hosting (MySQL, HTTPS, environment variables). Production settings are already templated in `.env.example`. Deployment steps are provided on request.
+Gymni is prepared for standard Laravel production hosting (MySQL, HTTPS, environment variables). Production settings are already templated in `.env.example`. Deployment steps are provided on request.
