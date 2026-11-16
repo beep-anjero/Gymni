@@ -100,7 +100,7 @@ A personal fitness companion built with Laravel. Gymni guides gym workouts, teac
 
 | Email                  | Password   |
 | ---------------------- | ---------- |
-| `anjelo@fittrack.local` | `password` |
+| `anjelo@gymni.local` | `password` |
 
 Change your password after logging in: **Settings → Profile**.
 

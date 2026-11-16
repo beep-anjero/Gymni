@@ -10,7 +10,7 @@ class BodyWeightSeeder extends Seeder
 {
     public function run(): void
     {
-        $user = User::where('email', 'anjelo@fittrack.local')->firstOrFail();
+        $user = User::where('email', 'anjelo@gymni.local')->firstOrFail();
 
         BodyWeight::firstOrCreate(
             [

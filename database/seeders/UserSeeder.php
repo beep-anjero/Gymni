@@ -11,7 +11,7 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         User::firstOrCreate(
-            ['email' => 'anjelo@fittrack.local'],
+            ['email' => 'anjelo@gymni.local'],
             [
                 'name' => 'Anjelo',
                 'email_verified_at' => now(),
