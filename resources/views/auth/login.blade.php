@@ -44,4 +44,8 @@
             </x-primary-button>
         </div>
     </form>
+
+    <div class="mt-6">
+        <x-install-app />
+    </div>
 </x-guest-layout>

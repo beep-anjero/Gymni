@@ -7,6 +7,13 @@
 
         <title>{{ config('app.name', 'Gymni') }}</title>
 
+        <meta name="theme-color" content="#059669">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-status-bar-style" content="default">
+        <meta name="apple-mobile-web-app-title" content="Gymni">
+        <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
+        <link rel="apple-touch-icon" href="{{ asset('icons/apple-touch-icon.png') }}">
+
         <link rel="icon" type="image/png" href="{{ asset('images/gymni-logo.png') }}?v={{ filemtime(public_path('images/gymni-logo.png')) }}">
 
         <link rel="preconnect" href="https://fonts.bunny.net">
