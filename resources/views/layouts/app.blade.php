@@ -60,6 +60,9 @@
                     <nav class="space-y-1 px-3 py-4">
                         @include('layouts.navigation')
                     </nav>
+                    <div class="px-3 pb-4">
+                        <x-install-app />
+                    </div>
                     <div class="border-t border-gray-100">
                         @include('layouts.user-menu')
                     </div>
