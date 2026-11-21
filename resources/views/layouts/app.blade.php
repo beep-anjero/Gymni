@@ -7,6 +7,15 @@
 
         <title>{{ config('app.name', 'Gymni') }}</title>
 
+        <script>
+            // Show the splash only on the first load of this tab.
+            if (sessionStorage.getItem('splashShown')) {
+                document.documentElement.classList.add('skip-splash');
+            } else {
+                sessionStorage.setItem('splashShown', '1');
+            }
+        </script>
+
         <meta name="theme-color" content="#059669">
         <meta name="mobile-web-app-capable" content="yes">
         <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -22,6 +31,10 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="font-sans antialiased bg-gray-50 text-gray-800">
+        <div id="splash" class="splash-screen" aria-hidden="true">
+            <img src="{{ asset('images/gymni-logo.png') }}?v={{ filemtime(public_path('images/gymni-logo.png')) }}" alt="Gymni" />
+        </div>
+
         <div x-data="{ sidebarOpen: false }" class="min-h-screen">
 
             <!-- Desktop sidebar -->

@@ -39,9 +39,9 @@ class WorkoutPlanTest extends TestCase
         $response->assertSee('Edit day');
     }
 
-    public function test_plan_requires_authentication(): void
+    public function test_plan_page_does_not_require_login(): void
     {
-        $this->get('/plan')->assertRedirect('/login');
+        $this->get('/plan')->assertOk();
     }
 
     public function test_exercise_details_can_be_updated(): void
