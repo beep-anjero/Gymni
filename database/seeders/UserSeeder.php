@@ -17,7 +17,7 @@ class UserSeeder extends Seeder
                 'email_verified_at' => now(),
                 'password' => Hash::make('password'),
                 'height_cm' => 175,
-                'goal' => 'Slim physique with visible muscle definition',
+                'goal' => 'Lean physique with a V-taper and visible muscle definition',
             ]
         );
     }

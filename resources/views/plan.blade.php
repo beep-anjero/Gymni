@@ -2,7 +2,7 @@
     <x-slot name="header">
         <div>
             <h1 class="text-2xl font-bold tracking-tight text-gray-900">My Workout Plan</h1>
-            <p class="text-sm text-gray-500">Your beginner weekly schedule — 4 training days with recovery built in.</p>
+            <p class="text-sm text-gray-500">Beginner upper/lower split — 4 training days, balanced upper and lower body. Add weight or a rep each week to progress.</p>
         </div>
     </x-slot>
 

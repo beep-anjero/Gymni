@@ -14,25 +14,24 @@ class WorkoutPlanSeeder extends Seeder
             [
                 'day_name' => 'Monday',
                 'day_type' => 'upper_body',
-                'description' => 'Upper-body machines for your chest, back, and shoulders.',
+                'description' => 'Pull day for a wider back and rounder shoulders — the foundation of the V-taper. Add a little weight whenever you can hit every rep easily.',
                 'sort_order' => 1,
                 'exercises' => [
-                    ['name' => 'Chest Press Machine', 'target_sets' => 2, 'target_reps' => '10-12 reps', 'rest_seconds' => 90],
-                    ['name' => 'Lat Pulldown', 'target_sets' => 2, 'target_reps' => '10-12 reps', 'rest_seconds' => 90],
-                    ['name' => 'Seated Cable Row', 'target_sets' => 2, 'target_reps' => '10-12 reps', 'rest_seconds' => 90],
-                    ['name' => 'Shoulder Press Machine', 'target_sets' => 2, 'target_reps' => '10 reps', 'rest_seconds' => 90],
+                    ['name' => 'Lat Pulldown', 'target_sets' => 3, 'target_reps' => '10-12 reps', 'rest_seconds' => 90],
+                    ['name' => 'Seated Cable Row', 'target_sets' => 3, 'target_reps' => '10-12 reps', 'rest_seconds' => 90],
+                    ['name' => 'Dumbbell Rows', 'target_sets' => 2, 'target_reps' => '10 reps', 'rest_seconds' => 60],
+                    ['name' => 'Shoulder Press Machine', 'target_sets' => 3, 'target_reps' => '10 reps', 'rest_seconds' => 90],
                 ],
             ],
             [
                 'day_name' => 'Tuesday',
                 'day_type' => 'lower_body',
-                'description' => 'Leg machines for your quads, hamstrings, and calves.',
+                'description' => 'Quads and calves for strong, balanced legs. Add weight or an extra rep each week when the last reps feel easy.',
                 'sort_order' => 2,
                 'exercises' => [
-                    ['name' => 'Leg Press', 'target_sets' => 2, 'target_reps' => '12 reps', 'rest_seconds' => 90],
-                    ['name' => 'Seated Leg Curl', 'target_sets' => 2, 'target_reps' => '12 reps', 'rest_seconds' => 60],
-                    ['name' => 'Leg Extension', 'target_sets' => 2, 'target_reps' => '12 reps', 'rest_seconds' => 60],
-                    ['name' => 'Standing Calf Raise', 'target_sets' => 2, 'target_reps' => '15 reps', 'rest_seconds' => 45],
+                    ['name' => 'Leg Press', 'target_sets' => 3, 'target_reps' => '12 reps', 'rest_seconds' => 90],
+                    ['name' => 'Leg Extension', 'target_sets' => 3, 'target_reps' => '12 reps', 'rest_seconds' => 60],
+                    ['name' => 'Standing Calf Raise', 'target_sets' => 3, 'target_reps' => '15 reps', 'rest_seconds' => 45],
                 ],
             ],
             [
@@ -48,26 +47,26 @@ class WorkoutPlanSeeder extends Seeder
             ],
             [
                 'day_name' => 'Thursday',
-                'day_type' => 'full_body',
-                'description' => 'Bodyweight and light-dumbbell movements for the whole body.',
+                'day_type' => 'upper_body',
+                'description' => 'Push day for a fuller, more lifted chest and defined shoulders, with a core finisher. Progress by adding weight or reps weekly.',
                 'sort_order' => 4,
                 'exercises' => [
-                    ['name' => 'Bodyweight Squats', 'target_sets' => 2, 'target_reps' => '10 reps', 'rest_seconds' => 60],
-                    ['name' => 'Incline Push-ups', 'target_sets' => 2, 'target_reps' => '8-10 reps', 'rest_seconds' => 60],
-                    ['name' => 'Dumbbell Rows', 'target_sets' => 2, 'target_reps' => '10 reps', 'rest_seconds' => 60],
-                    ['name' => 'Glute Bridges', 'target_sets' => 2, 'target_reps' => '12 reps', 'rest_seconds' => 45],
+                    ['name' => 'Chest Press Machine', 'target_sets' => 3, 'target_reps' => '10-12 reps', 'rest_seconds' => 90],
+                    ['name' => 'Incline Push-ups', 'target_sets' => 3, 'target_reps' => '8-10 reps', 'rest_seconds' => 60],
+                    ['name' => 'Shoulder Press Machine', 'target_sets' => 3, 'target_reps' => '10 reps', 'rest_seconds' => 90],
+                    ['name' => 'Plank', 'target_sets' => 2, 'target_reps' => '20-30 seconds', 'rest_seconds' => 45],
                 ],
             ],
             [
                 'day_name' => 'Friday',
-                'day_type' => 'cardio_core',
-                'description' => 'Treadmill cardio and core strengthening.',
+                'day_type' => 'lower_body',
+                'description' => 'Hamstrings, glutes, and core to complete your legs, finished with steady cardio to stay lean.',
                 'sort_order' => 5,
                 'exercises' => [
-                    ['name' => 'Treadmill Walk', 'target_sets' => 1, 'target_reps' => '15-20 minutes', 'rest_seconds' => 0],
-                    ['name' => 'Plank', 'target_sets' => 2, 'target_reps' => '20-30 seconds', 'rest_seconds' => 45],
+                    ['name' => 'Seated Leg Curl', 'target_sets' => 3, 'target_reps' => '12 reps', 'rest_seconds' => 60],
+                    ['name' => 'Glute Bridges', 'target_sets' => 3, 'target_reps' => '12 reps', 'rest_seconds' => 45],
                     ['name' => 'Dead Bug', 'target_sets' => 2, 'target_reps' => '10 reps per side', 'rest_seconds' => 45],
-                    ['name' => 'Bird Dog', 'target_sets' => 2, 'target_reps' => '10 reps per side', 'rest_seconds' => 45],
+                    ['name' => 'Treadmill Walk', 'target_sets' => 1, 'target_reps' => '15-20 minutes', 'rest_seconds' => 0],
                 ],
             ],
             [
@@ -98,8 +97,11 @@ class WorkoutPlanSeeder extends Seeder
                 ]
             );
 
+            $newExerciseIds = [];
+
             foreach ($dayData['exercises'] as $index => $ex) {
                 $exercise = Exercise::where('name', $ex['name'])->firstOrFail();
+                $newExerciseIds[] = $exercise->id;
 
                 $day->workoutDayExercises()->updateOrCreate(
                     ['exercise_id' => $exercise->id],
@@ -110,6 +112,12 @@ class WorkoutPlanSeeder extends Seeder
                         'rest_seconds' => $ex['rest_seconds'],
                     ]
                 );
+            }
+
+            if (! empty($newExerciseIds)) {
+                $day->workoutDayExercises()
+                    ->whereNotIn('exercise_id', $newExerciseIds)
+                    ->delete();
             }
         }
     }
