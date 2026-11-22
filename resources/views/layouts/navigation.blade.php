@@ -5,6 +5,7 @@
         ['name' => 'workout.index', 'label' => 'Active Workout', 'icon' => 'play'],
         ['name' => 'history.index', 'label' => 'Workout History', 'icon' => 'clock'],
         ['name' => 'progress.index', 'label' => 'Progress', 'icon' => 'trending-up'],
+        ['name' => 'nutrition.index', 'label' => 'Nutrition', 'icon' => 'apple'],
         ['name' => 'profile.edit', 'label' => 'Settings', 'icon' => 'settings'],
     ];
 @endphp

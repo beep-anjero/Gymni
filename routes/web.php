@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HistoryController;
+use App\Http\Controllers\NutritionController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProgressController;
 use App\Http\Controllers\WorkoutController;
@@ -26,6 +27,7 @@ Route::get('/history', [HistoryController::class, 'index'])->name('history.index
 Route::get('/history/{session}', [HistoryController::class, 'show'])->name('history.show');
 Route::get('/progress', [ProgressController::class, 'index'])->name('progress.index');
 Route::post('/progress/weight', [ProgressController::class, 'storeWeight'])->name('progress.weight.store');
+Route::get('/nutrition', [NutritionController::class, 'index'])->name('nutrition.index');
 
 Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
 Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
