@@ -2,6 +2,7 @@ const CACHE = 'gymni-v1';
 const OFFLINE_URL = '/offline.html';
 
 const PRECACHE = [
+    '/offline.html',
     '/icons/icon-192.png',
     '/icons/icon-512.png',
 ];
