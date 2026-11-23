@@ -115,6 +115,15 @@ class WorkoutController extends Controller
             'is_completed' => true,
         ]);
 
+        if ($request->wantsJson()) {
+            return response()->json([
+                'ok' => true,
+                'setId' => $set->id,
+                'html' => view('workout.partials.completed-set', ['set' => $set])->render(),
+                'progress' => $this->progressFor($set->workoutSession),
+            ]);
+        }
+
         return redirect()->route('workout.index');
     }
 
@@ -123,6 +132,26 @@ class WorkoutController extends Controller
         abort_unless($set->workoutSession->user_id === auth()->id(), 403);
 
         $set->update(['is_completed' => false]);
+
+        if (request()->wantsJson()) {
+            $lastWeight = WorkoutSet::where('exercise_id', $set->exercise_id)
+                ->whereNotNull('weight_kg')
+                ->where('is_completed', true)
+                ->where('is_warmup', false)
+                ->whereHas('workoutSession', fn ($q) => $q->where('user_id', auth()->id()))
+                ->orderBy('id', 'desc')
+                ->value('weight_kg');
+
+            return response()->json([
+                'ok' => true,
+                'setId' => $set->id,
+                'html' => view('workout.partials.pending-set', [
+                    'set' => $set,
+                    'lastWeight' => $lastWeight !== null ? (float) $lastWeight : null,
+                ])->render(),
+                'progress' => $this->progressFor($set->workoutSession),
+            ]);
+        }
 
         return redirect()->route('workout.index');
     }
@@ -192,6 +221,18 @@ class WorkoutController extends Controller
             'lastWeights' => $lastWeights,
             'totalSets' => $totalSets,
             'completedSets' => $completedSets,
+        ];
+    }
+
+    private function progressFor(WorkoutSession $session): array
+    {
+        $total = $session->workoutSets()->count();
+        $completed = $session->workoutSets()->where('is_completed', true)->count();
+
+        return [
+            'total' => $total,
+            'completed' => $completed,
+            'percent' => $total > 0 ? (int) round(($completed / $total) * 100) : 0,
         ];
     }
 
