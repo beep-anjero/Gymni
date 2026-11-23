@@ -54,7 +54,12 @@
                         <h2 class="font-semibold text-gray-900">{{ $exercise->name }}</h2>
                         <p class="text-xs text-gray-500">{{ $exercise->muscle_group }} · {{ $exercise->equipment }}</p>
                     </div>
-                    <span class="text-sm text-gray-600">Target: {{ $firstTarget }}</span>
+                    <div class="flex items-center gap-2">
+                        @if ($group['is_warmup'])
+                            <span class="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700">Warm-up</span>
+                        @endif
+                        <span class="text-sm text-gray-600">Target: {{ $firstTarget }}</span>
+                    </div>
                 </div>
 
                 <ul class="divide-y divide-gray-100">

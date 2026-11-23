@@ -57,10 +57,14 @@ class HistoryController extends Controller
         $groups = [];
 
         foreach ($sets as $set) {
-            $key = $set->exercise_id;
+            $key = ($set->is_warmup ? 'warm-' : 'work-').$set->exercise_id;
 
             if (! isset($groups[$key])) {
-                $groups[$key] = ['exercise' => $set->exercise, 'sets' => []];
+                $groups[$key] = [
+                    'exercise' => $set->exercise,
+                    'is_warmup' => (bool) $set->is_warmup,
+                    'sets' => [],
+                ];
             }
 
             $groups[$key]['sets'][] = $set;

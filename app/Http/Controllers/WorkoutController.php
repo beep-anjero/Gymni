@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Exercise;
 use App\Models\WorkoutDay;
 use App\Models\WorkoutSession;
 use App\Models\WorkoutSet;
@@ -22,7 +23,9 @@ class WorkoutController extends Controller
                 ->where('day_name', now()->format('l'))
                 ->first();
 
-            return view('workout.start', compact('today'));
+            $warmup = $today ? $this->warmupFor($today) : [];
+
+            return view('workout.start', compact('today', 'warmup'));
         }
 
         return view('workout.index', $this->trackerData($session));
@@ -55,6 +58,20 @@ class WorkoutController extends Controller
             'started_at' => now(),
             'status' => 'in_progress',
         ]);
+
+        foreach ($this->warmupFor($day) as $entry) {
+            for ($set = 1; $set <= $entry['target_sets']; $set++) {
+                WorkoutSet::create([
+                    'workout_session_id' => $session->id,
+                    'exercise_id' => $entry['exercise']->id,
+                    'set_number' => $set,
+                    'target_reps' => $entry['target_reps'],
+                    'target_sets' => $entry['target_sets'],
+                    'rest_seconds' => $entry['rest_seconds'],
+                    'is_warmup' => true,
+                ]);
+            }
+        }
 
         foreach ($day->workoutDayExercises as $plan) {
             for ($set = 1; $set <= $plan->target_sets; $set++) {
@@ -135,20 +152,22 @@ class WorkoutController extends Controller
     {
         $sets = $session->workoutSets()->with('exercise')->orderBy('id')->get();
 
+        $warmupGroups = [];
         $groups = [];
 
         foreach ($sets as $set) {
+            $target = $set->is_warmup ? 'warmupGroups' : 'groups';
             $key = $set->exercise_id;
 
-            if (! isset($groups[$key])) {
-                $groups[$key] = [
+            if (! isset($$target[$key])) {
+                $$target[$key] = [
                     'exercise' => $set->exercise,
                     'rest_seconds' => $set->rest_seconds ?? 60,
                     'sets' => [],
                 ];
             }
 
-            $groups[$key]['sets'][] = $set;
+            $$target[$key]['sets'][] = $set;
         }
 
         $exerciseIds = $sets->pluck('exercise_id')->unique();
@@ -156,6 +175,7 @@ class WorkoutController extends Controller
         $lastWeights = WorkoutSet::whereIn('exercise_id', $exerciseIds)
             ->whereNotNull('weight_kg')
             ->where('is_completed', true)
+            ->where('is_warmup', false)
             ->whereHas('workoutSession', fn ($q) => $q->where('user_id', auth()->id()))
             ->orderBy('id', 'desc')
             ->get()
@@ -167,10 +187,63 @@ class WorkoutController extends Controller
 
         return [
             'session' => $session,
+            'warmupGroups' => array_values($warmupGroups),
             'groups' => array_values($groups),
             'lastWeights' => $lastWeights,
             'totalSets' => $totalSets,
             'completedSets' => $completedSets,
         ];
+    }
+
+    private function warmupFor(WorkoutDay $day): array
+    {
+        $routines = [
+            'upper_body' => [
+                ['Treadmill Walk', 1, '5 minutes', 0],
+                ['Light Mobility Exercises', 1, '3 minutes', 0],
+                ['Incline Push-ups', 1, '8 reps', 60],
+            ],
+            'lower_body' => [
+                ['Treadmill Walk', 1, '5 minutes', 0],
+                ['Light Mobility Exercises', 1, '3 minutes', 0],
+                ['Bodyweight Squats', 1, '10 reps', 60],
+            ],
+            'full_body' => [
+                ['Treadmill Walk', 1, '5 minutes', 0],
+                ['Light Mobility Exercises', 1, '3 minutes', 0],
+            ],
+            'cardio_core' => [
+                ['Treadmill Walk', 1, '5 minutes', 0],
+                ['Light Mobility Exercises', 1, '3 minutes', 0],
+            ],
+            'recovery' => [
+                ['Light Mobility Exercises', 1, '5 minutes', 0],
+            ],
+            'optional' => [
+                ['Light Mobility Exercises', 1, '3 minutes', 0],
+            ],
+        ];
+
+        $entries = $routines[$day->day_type] ?? [
+            ['Treadmill Walk', 1, '5 minutes', 0],
+            ['Light Mobility Exercises', 1, '3 minutes', 0],
+        ];
+
+        $warmup = [];
+
+        foreach ($entries as [$name, $targetSets, $targetReps, $restSeconds]) {
+            $exercise = Exercise::where('name', $name)->first();
+
+            if ($exercise) {
+                $warmup[] = [
+                    'exercise' => $exercise,
+                    'target_sets' => $targetSets,
+                    'target_reps' => $targetReps,
+                    'rest_seconds' => $restSeconds,
+                ];
+            }
+        }
+
+        return $warmup;
     }
 }

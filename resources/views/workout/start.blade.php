@@ -16,6 +16,17 @@
                 <span class="inline-flex items-center rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">Today</span>
             </div>
 
+            @if ($warmup)
+                <div class="mt-5 rounded-xl bg-amber-50 px-4 py-3">
+                    <p class="text-sm font-semibold text-amber-800">Warm-up first</p>
+                    <ul class="mt-1 space-y-0.5 text-sm text-amber-700">
+                        @foreach ($warmup as $entry)
+                            <li>{{ $entry['exercise']->name }} · {{ $entry['target_sets'] }} × {{ $entry['target_reps'] }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
             <ul class="mt-5 divide-y divide-gray-100">
                 @foreach ($today->workoutDayExercises as $plan)
                     <li class="flex items-center gap-4 py-3">

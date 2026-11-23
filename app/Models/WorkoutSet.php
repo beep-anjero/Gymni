@@ -18,6 +18,7 @@ class WorkoutSet extends Model
         'reps_completed',
         'duration_seconds',
         'is_completed',
+        'is_warmup',
     ];
 
     protected function casts(): array
@@ -25,6 +26,7 @@ class WorkoutSet extends Model
         return [
             'weight_kg' => 'decimal:2',
             'is_completed' => 'boolean',
+            'is_warmup' => 'boolean',
         ];
     }
 
