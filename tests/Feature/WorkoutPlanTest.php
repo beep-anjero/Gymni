@@ -90,7 +90,7 @@ class WorkoutPlanTest extends TestCase
     public function test_duplicate_exercise_is_rejected(): void
     {
         $monday = WorkoutDay::where('day_name', 'Monday')->first();
-        $plan = $monday->workoutDayExercises()->first();
+        $plan = $monday->workoutDayExercises()->orderBy('order')->skip(1)->first();
         $latPulldown = Exercise::where('name', 'Lat Pulldown')->first();
 
         $response = $this->actingAs($this->user())->patch(
