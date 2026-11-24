@@ -318,6 +318,8 @@ class ExerciseSeeder extends Seeder
             'Cable Lateral Raise' => 'images/exercises/cable-lateral-raise.jpg',
             'EZ Bar Curl' => 'images/exercises/ez-bar-curl.jpg',
             'Straight Bar Cable Tricep Pushdown' => 'images/exercises/straight-bar-cable-tricep-pushdown.jpg',
+            'Incline Machine Chest Press' => 'images/exercises/incline-machine-chest-press.png',
+            'Straight-Arm Pulldown' => 'images/exercises/straight-arm-pulldown.png',
         ];
 
         foreach ($exercises as $data) {
