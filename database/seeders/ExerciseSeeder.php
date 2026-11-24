@@ -315,6 +315,9 @@ class ExerciseSeeder extends Seeder
             'Dead Bug' => 'images/exercises/dead-bug.png',
             'Bird Dog' => 'images/exercises/bird-dog.png',
             'Recovery Walk' => 'images/exercises/recovery-walk.png',
+            'Cable Lateral Raise' => 'images/exercises/cable-lateral-raise.jpg',
+            'EZ Bar Curl' => 'images/exercises/ez-bar-curl.jpg',
+            'Straight Bar Cable Tricep Pushdown' => 'images/exercises/straight-bar-cable-tricep-pushdown.jpg',
         ];
 
         foreach ($exercises as $data) {
