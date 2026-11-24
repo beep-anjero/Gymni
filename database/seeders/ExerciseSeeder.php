@@ -320,6 +320,20 @@ class ExerciseSeeder extends Seeder
             'Straight Bar Cable Tricep Pushdown' => 'images/exercises/straight-bar-cable-tricep-pushdown.jpg',
             'Incline Machine Chest Press' => 'images/exercises/incline-machine-chest-press.png',
             'Straight-Arm Pulldown' => 'images/exercises/straight-arm-pulldown.png',
+            '45-Degree Leg Press' => 'images/exercises/leg-press.png',
+            'Abductor Machine' => 'images/exercises/hip-abduction.png',
+            'Dumbbell Hammer Curl' => 'images/exercises/hammer-curl.png',
+            'Dumbbell Overhead Tricep Extension (Unilateral)' => 'images/exercises/one-arm-dumbbell-triceps-extension.png',
+            'Dumbbell Romanian Deadlift (RDL)' => 'images/exercises/dumbbell-romanian-deadlift.png',
+            'Dumbbell Stiff Leg Deadlift' => 'images/exercises/dumbbell-romanian-deadlift.png',
+            'Hack Squat' => 'images/exercises/hack-squat.png',
+            'Light Cardio' => 'images/exercises/treadmill-incline-walk.png',
+            'Lying Leg Curl' => 'images/exercises/lying-leg-curl.png',
+            'Machine Chest Fly' => 'images/exercises/pec-deck.png',
+            'Seated Bench Knee Tucks' => 'images/exercises/seated-knee-tuck.png',
+            'Seated Dumbbell Lateral Raise' => 'images/exercises/lateral-raise.png',
+            'Smith Machine Calf Raise' => 'images/exercises/standing-calf-raise.png',
+            'Upper-Body Mobility' => 'images/exercises/arm-circles.png',
         ];
 
         foreach ($exercises as $data) {
