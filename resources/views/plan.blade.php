@@ -36,7 +36,7 @@
 
     <div class="space-y-6">
         @foreach ($days as $day)
-            <div x-data="{ edit: false, adding: false }" class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+            <div x-data="{ edit: false, adding: {{ (string) old('workout_day_id') === (string) $day->id ? 'true' : 'false' }} }" class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 px-6 py-4">
                     <div class="flex items-center gap-3">
                         <h2 class="text-base font-semibold text-gray-900">{{ $day->day_name }}</h2>
@@ -48,10 +48,17 @@
                         @endif
                     </div>
 
-                    <div class="flex items-center gap-3">
+                    <div class="flex flex-wrap items-center gap-2">
                         @if ($day->workoutDayExercises->isNotEmpty())
                             <span class="text-xs text-gray-400">{{ $day->workoutDayExercises->count() }} exercise{{ $day->workoutDayExercises->count() === 1 ? '' : 's' }}</span>
                         @endif
+
+                        <button type="button"
+                                @click="edit = false; adding = ! adding; if (adding) $nextTick(() => requestAnimationFrame(() => $refs.addPanel.scrollIntoView({ block: 'start' })))"
+                                class="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-emerald-700">
+                            <x-icon name="plus" class="h-3.5 w-3.5" />
+                            <span x-text="adding ? 'Close' : 'Add exercise'"></span>
+                        </button>
 
                         <button type="button"
                                 @click="edit = ! edit; adding = false"
@@ -143,18 +150,24 @@
                     <p x-show="! edit" class="px-6 pb-4 pt-1 text-sm text-gray-400">Rest day — no exercises scheduled.</p>
                 @endif
 
-                {{-- Edit mode: add exercise controls (available on every day) --}}
-                <div x-show="edit" x-cloak class="border-t border-gray-100 px-6 py-4">
-                    <button type="button" @click="adding = ! adding" class="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-gray-300 px-3 py-1.5 text-xs font-semibold text-gray-600 transition hover:border-emerald-400 hover:text-emerald-700">
-                        <x-icon name="plus" class="h-3.5 w-3.5" />
-                        <span x-text="adding ? 'Cancel' : 'Add exercise'"></span>
-                    </button>
+                {{-- Add exercise panel: always available, opened from the day header --}}
+                <div x-show="adding" x-cloak x-ref="addPanel" x-init="if (adding) $nextTick(() => requestAnimationFrame(() => $el.scrollIntoView({ block: 'start' })))" class="scroll-mt-24 border-t border-gray-100 px-6 py-4">
+                    @if ($errors->any() && old('action'))
+                        <div class="mb-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+                            <ul class="list-disc pl-4">
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
 
-                    <div x-show="adding" x-cloak class="mt-3 grid gap-4 lg:grid-cols-2">
+                    <div class="grid gap-4 lg:grid-cols-2">
 
                         <form method="POST" action="{{ route('plan.exercises.store', $day) }}" enctype="multipart/form-data" class="rounded-xl border border-gray-200 bg-gray-50 p-4">
                             @csrf
                             <input type="hidden" name="action" value="new">
+                            <input type="hidden" name="workout_day_id" value="{{ $day->id }}">
                             <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">New exercise</p>
                             <div class="grid gap-2">
                                 <input type="text" name="name" required placeholder="Exercise name (e.g. Bicep Curl)" value="{{ old('name') }}" class="w-full rounded-lg border-gray-300 text-sm">
@@ -177,7 +190,7 @@
                                     </label>
                                 </div>
                                 <label class="text-xs font-medium text-gray-500">
-                                    Image (optional)
+                                    Image (optional, max 4 MB)
                                     <input type="file" name="image" accept="image/*" class="mt-1 block w-full text-xs text-gray-500 file:mr-3 file:rounded-lg file:border-0 file:bg-emerald-50 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-emerald-700 hover:file:bg-emerald-100">
                                 </label>
                             </div>
@@ -187,27 +200,28 @@
                         <form method="POST" action="{{ route('plan.exercises.store', $day) }}" class="rounded-xl border border-gray-200 bg-gray-50 p-4">
                             @csrf
                             <input type="hidden" name="action" value="existing">
+                            <input type="hidden" name="workout_day_id" value="{{ $day->id }}">
                             <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">Or choose an existing exercise</p>
                             <select name="exercise_id" class="w-full rounded-lg border-gray-300 text-sm focus:border-emerald-500 focus:ring-emerald-500">
                                 <option value="">Choose an exercise…</option>
                                 @foreach ($exercises as $ex)
                                     @unless ($day->workoutDayExercises->contains('exercise_id', $ex->id))
-                                        <option value="{{ $ex->id }}">{{ $ex->name }}</option>
+                                        <option value="{{ $ex->id }}" @selected(old('action') === 'existing' && (string) old('exercise_id') === (string) $ex->id)>{{ $ex->name }}</option>
                                     @endunless
                                 @endforeach
                             </select>
                             <div class="mt-2 grid grid-cols-3 gap-2">
                                 <label class="text-xs font-medium text-gray-500">
                                     Sets
-                                    <input type="number" name="target_sets" min="1" max="99" value="2" class="mt-1 w-full rounded-lg border-gray-300 text-sm">
+                                    <input type="number" name="target_sets" min="1" max="99" value="{{ old('action') === 'existing' ? old('target_sets', 2) : 2 }}" class="mt-1 w-full rounded-lg border-gray-300 text-sm">
                                 </label>
                                 <label class="text-xs font-medium text-gray-500">
                                     Reps
-                                    <input type="text" name="target_reps" value="10-12 reps" class="mt-1 w-full rounded-lg border-gray-300 text-sm">
+                                    <input type="text" name="target_reps" value="{{ old('action') === 'existing' ? old('target_reps', '10-12 reps') : '10-12 reps' }}" class="mt-1 w-full rounded-lg border-gray-300 text-sm">
                                 </label>
                                 <label class="text-xs font-medium text-gray-500">
                                     Rest (s)
-                                    <input type="number" name="rest_seconds" min="0" max="3600" value="60" class="mt-1 w-full rounded-lg border-gray-300 text-sm">
+                                    <input type="number" name="rest_seconds" min="0" max="3600" value="{{ old('action') === 'existing' ? old('rest_seconds', 60) : 60 }}" class="mt-1 w-full rounded-lg border-gray-300 text-sm">
                                 </label>
                             </div>
                             <button type="submit" class="mt-3 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-emerald-700">Add to {{ $day->day_name }}</button>

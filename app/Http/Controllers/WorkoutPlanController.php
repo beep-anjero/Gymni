@@ -35,12 +35,15 @@ class WorkoutPlanController extends Controller
             $rules['name'] = ['required', 'string', 'max:100'];
             $rules['muscle_group'] = ['required', 'string', 'max:100'];
             $rules['equipment'] = ['required', 'string', 'max:100'];
-            $rules['image'] = ['nullable', 'image', 'max:2048'];
+            $rules['image'] = ['nullable', 'image', 'max:4096'];
         } else {
             $rules['exercise_id'] = ['required', 'integer', 'exists:exercises,id'];
         }
 
-        $data = $request->validate($rules);
+        $data = $request->validate($rules, [
+            'image.max' => 'That image is too large. Please choose one under 4 MB.',
+            'image.image' => 'That file is not a valid image.',
+        ]);
 
         if ($creatingNew) {
             $exercise = Exercise::where('name', $data['name'])->first();
@@ -146,8 +149,14 @@ class WorkoutPlanController extends Controller
 
     private function storeImage($file, string $name): string
     {
+        $directory = public_path('images/exercises');
+
+        if (! is_dir($directory)) {
+            mkdir($directory, 0755, true);
+        }
+
         $filename = Str::slug($name).'-'.now()->timestamp.'.'.$file->getClientOriginalExtension();
-        $file->move(public_path('images/exercises'), $filename);
+        $file->move($directory, $filename);
 
         return 'images/exercises/'.$filename;
     }

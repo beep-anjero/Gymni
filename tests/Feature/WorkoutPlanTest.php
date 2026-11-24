@@ -183,6 +183,57 @@ class WorkoutPlanTest extends TestCase
         }
     }
 
+    public function test_add_panel_reopens_for_the_day_after_a_validation_error(): void
+    {
+        $monday = WorkoutDay::where('day_name', 'Monday')->first();
+
+        $response = $this->actingAs($this->user())->from('/plan')->post(
+            "/plan/days/{$monday->id}/exercises",
+            [
+                'action' => 'new',
+                'workout_day_id' => $monday->id,
+                'name' => '',
+                'muscle_group' => 'Arms',
+                'equipment' => 'Resistance bands',
+                'target_sets' => 2,
+                'target_reps' => '12 reps',
+                'rest_seconds' => 60,
+            ]
+        );
+
+        $response->assertSessionHasErrors('name');
+        $response->assertRedirect('/plan');
+
+        $page = $this->actingAs($this->user())->get('/plan');
+
+        $page->assertSee('adding: true', false);
+        $page->assertSee('value="Arms"', false);
+        $page->assertSee('value="Resistance bands"', false);
+    }
+
+    public function test_oversized_exercise_image_is_rejected(): void
+    {
+        $monday = WorkoutDay::where('day_name', 'Monday')->first();
+
+        $response = $this->actingAs($this->user())->from('/plan')->post(
+            "/plan/days/{$monday->id}/exercises",
+            [
+                'action' => 'new',
+                'workout_day_id' => $monday->id,
+                'name' => 'Big Image Move',
+                'muscle_group' => 'Arms',
+                'equipment' => 'Dumbbells',
+                'target_sets' => 2,
+                'target_reps' => '10 reps',
+                'rest_seconds' => 60,
+                'image' => UploadedFile::fake()->image('big.png')->size(5000),
+            ]
+        );
+
+        $response->assertSessionHasErrors('image');
+        $this->assertDatabaseMissing('exercises', ['name' => 'Big Image Move']);
+    }
+
     public function test_exercise_can_be_reordered(): void
     {
         $monday = WorkoutDay::where('day_name', 'Monday')->first();
