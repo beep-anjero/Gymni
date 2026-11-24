@@ -6,7 +6,9 @@ use App\Models\Exercise;
 use App\Models\WorkoutDay;
 use App\Models\WorkoutDayExercise;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Throwable;
 
 class WorkoutPlanController extends Controller
 {
@@ -45,6 +47,8 @@ class WorkoutPlanController extends Controller
             'image.image' => 'That file is not a valid image.',
         ]);
 
+        $imageFailed = false;
+
         if ($creatingNew) {
             $exercise = Exercise::where('name', $data['name'])->first();
 
@@ -62,7 +66,13 @@ class WorkoutPlanController extends Controller
             }
 
             if ($request->hasFile('image')) {
-                $exercise->update(['image_path' => $this->storeImage($request->file('image'), $exercise->name)]);
+                $imagePath = $this->storeImage($request->file('image'), $exercise->name);
+
+                if ($imagePath) {
+                    $exercise->update(['image_path' => $imagePath]);
+                } else {
+                    $imageFailed = true;
+                }
             }
         } else {
             $exercise = Exercise::findOrFail($data['exercise_id']);
@@ -80,7 +90,13 @@ class WorkoutPlanController extends Controller
             'rest_seconds' => $data['rest_seconds'],
         ]);
 
-        return back()->with('status', $exercise->name.' added to '.$day->day_name.'.');
+        $response = back()->with('status', $exercise->name.' added to '.$day->day_name.'.');
+
+        if ($imageFailed) {
+            $response->with('warning', $exercise->name.' was added, but its image could not be saved. You can try uploading the image again.');
+        }
+
+        return $response;
     }
 
     public function updateExercise(Request $request, WorkoutDay $day, WorkoutDayExercise $plan)
@@ -147,18 +163,24 @@ class WorkoutPlanController extends Controller
         return back()->with('status', 'Exercise reordered.');
     }
 
-    private function storeImage($file, string $name): string
+    /**
+     * Store the upload on the public disk (storage/app/public) so it works even
+     * when public/ itself is not writable by the web server. Returns the
+     * stored path, or null when the file could not be written.
+     */
+    private function storeImage($file, string $name): ?string
     {
-        $directory = public_path('images/exercises');
+        $filename = Str::slug($name).'-'.now()->timestamp.'.'.$file->getClientOriginalExtension();
 
-        if (! is_dir($directory)) {
-            mkdir($directory, 0755, true);
+        try {
+            $stored = Storage::disk('public')->putFileAs('exercise-images', $file, $filename);
+        } catch (Throwable $e) {
+            report($e);
+
+            return null;
         }
 
-        $filename = Str::slug($name).'-'.now()->timestamp.'.'.$file->getClientOriginalExtension();
-        $file->move($directory, $filename);
-
-        return 'images/exercises/'.$filename;
+        return $stored ? 'exercise-images/'.$filename : null;
     }
 
     private function renumber(WorkoutDay $day): void

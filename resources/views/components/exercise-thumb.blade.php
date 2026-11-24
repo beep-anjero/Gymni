@@ -1,7 +1,7 @@
 @props(['exercise'])
 
-@if ($exercise->image_path)
-    <img src="{{ asset($exercise->image_path) }}"
+@if ($exercise->image_url)
+    <img src="{{ $exercise->image_url }}"
          alt="{{ $exercise->name }} exercise"
          loading="lazy"
          {{ $attributes->merge(['class' => 'shrink-0 bg-gray-100 object-cover']) }}>

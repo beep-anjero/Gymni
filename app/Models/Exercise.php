@@ -38,4 +38,20 @@ class Exercise extends Model
     {
         return $this->hasMany(WorkoutSet::class);
     }
+
+    /**
+     * Public URL for the exercise image, whether it lives in public/ or in storage.
+     */
+    public function getImageUrlAttribute(): ?string
+    {
+        if (! $this->image_path) {
+            return null;
+        }
+
+        if (str_starts_with($this->image_path, 'exercise-images/')) {
+            return url('/exercise-images/'.basename($this->image_path));
+        }
+
+        return asset($this->image_path);
+    }
 }

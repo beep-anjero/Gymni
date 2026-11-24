@@ -8,8 +8,19 @@ use App\Http\Controllers\ProgressController;
 use App\Http\Controllers\WorkoutController;
 use App\Http\Controllers\WorkoutPlanController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 
 Route::redirect('/', '/dashboard');
+
+Route::get('/exercise-images/{file}', function (string $file) {
+    $path = 'exercise-images/'.$file;
+
+    abort_unless(Storage::disk('public')->exists($path), 404);
+
+    return Storage::disk('public')->response($path, headers: [
+        'Cache-Control' => 'public, max-age=31536000, immutable',
+    ]);
+})->where('file', '[A-Za-z0-9._-]+')->name('exercise-images.show');
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 Route::get('/plan', [WorkoutPlanController::class, 'index'])->name('plan.index');

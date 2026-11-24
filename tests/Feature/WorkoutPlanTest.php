@@ -9,6 +9,7 @@ use Database\Seeders\ExerciseSeeder;
 use Database\Seeders\WorkoutPlanSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class WorkoutPlanTest extends TestCase
@@ -150,6 +151,8 @@ class WorkoutPlanTest extends TestCase
 
     public function test_new_exercise_can_be_created_with_image(): void
     {
+        Storage::fake('public');
+
         $monday = WorkoutDay::where('day_name', 'Monday')->first();
 
         $response = $this->actingAs($this->user())->post(
@@ -172,15 +175,56 @@ class WorkoutPlanTest extends TestCase
 
         $this->assertNotNull($exercise);
         $this->assertNotNull($exercise->image_path);
+        Storage::disk('public')->assertExists($exercise->image_path);
 
         $this->assertDatabaseHas('workout_day_exercises', [
             'workout_day_id' => $monday->id,
             'exercise_id' => $exercise->id,
         ]);
+    }
 
-        if ($exercise->image_path && file_exists(public_path($exercise->image_path))) {
-            unlink(public_path($exercise->image_path));
-        }
+    public function test_uploaded_exercise_image_is_served(): void
+    {
+        Storage::fake('public');
+        Storage::disk('public')->put('exercise-images/curl.png', 'fake-image-bytes');
+
+        $this->get('/exercise-images/curl.png')->assertOk();
+        $this->get('/exercise-images/missing.png')->assertNotFound();
+    }
+
+    public function test_exercise_is_still_added_when_image_cannot_be_saved(): void
+    {
+        $monday = WorkoutDay::where('day_name', 'Monday')->first();
+
+        // Point the public disk at a file so the upload cannot be written.
+        config(['filesystems.disks.public.root' => public_path('index.php')]);
+
+        $response = $this->actingAs($this->user())->from('/plan')->post(
+            "/plan/days/{$monday->id}/exercises",
+            [
+                'action' => 'new',
+                'workout_day_id' => $monday->id,
+                'name' => 'Band Pull-apart',
+                'muscle_group' => 'Back',
+                'equipment' => 'Resistance bands',
+                'target_sets' => 2,
+                'target_reps' => '15 reps',
+                'rest_seconds' => 45,
+                'image' => UploadedFile::fake()->image('band.png'),
+            ]
+        );
+
+        $response->assertSessionHasNoErrors();
+        $response->assertSessionHas('warning');
+
+        $exercise = Exercise::where('name', 'Band Pull-apart')->first();
+
+        $this->assertNotNull($exercise);
+        $this->assertNull($exercise->image_path);
+        $this->assertDatabaseHas('workout_day_exercises', [
+            'workout_day_id' => $monday->id,
+            'exercise_id' => $exercise->id,
+        ]);
     }
 
     public function test_add_panel_reopens_for_the_day_after_a_validation_error(): void
