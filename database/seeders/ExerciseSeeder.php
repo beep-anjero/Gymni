@@ -9,9 +9,24 @@ class ExerciseSeeder extends Seeder
 {
     public function run(): void
     {
+        // Keep existing exercise IDs (and therefore their saved workout weights) when
+        // adopting the clearer names used by the new program.
+        foreach ([
+            'Chest Press Machine' => 'Machine Chest Press',
+            'Lat Pulldown' => 'Wide-Grip Lat Pulldown (Overhand Grip)',
+            'Seated Cable Row' => 'Seated Machine Row',
+            'Shoulder Press Machine' => 'Machine Shoulder Press',
+            'Leg Press' => 'Seated Leg Press',
+            'Standing Calf Raise' => 'Seated Calf Raise',
+        ] as $oldName => $newName) {
+            if (! Exercise::where('name', $newName)->exists()) {
+                Exercise::where('name', $oldName)->update(['name' => $newName]);
+            }
+        }
+
         $exercises = [
             [
-                'name' => 'Chest Press Machine',
+                'name' => 'Machine Chest Press',
                 'muscle_group' => 'Chest',
                 'equipment' => 'Machine',
                 'difficulty' => 'Beginner',
@@ -23,7 +38,7 @@ class ExerciseSeeder extends Seeder
                 'safety_notes' => 'Start with a light weight until you are comfortable with the movement. Keep your back against the pad at all times and never lock your elbows.',
             ],
             [
-                'name' => 'Lat Pulldown',
+                'name' => 'Wide-Grip Lat Pulldown (Overhand Grip)',
                 'muscle_group' => 'Back',
                 'equipment' => 'Cable Machine',
                 'difficulty' => 'Beginner',
@@ -35,7 +50,7 @@ class ExerciseSeeder extends Seeder
                 'safety_notes' => 'Always pull the bar to your upper chest, never behind your head. Keep the movement slow and controlled.',
             ],
             [
-                'name' => 'Seated Cable Row',
+                'name' => 'Seated Machine Row',
                 'muscle_group' => 'Back',
                 'equipment' => 'Cable Machine',
                 'difficulty' => 'Beginner',
@@ -47,7 +62,7 @@ class ExerciseSeeder extends Seeder
                 'safety_notes' => 'Keep your spine neutral throughout. Avoid locking your knees and do not jerk the weight.',
             ],
             [
-                'name' => 'Shoulder Press Machine',
+                'name' => 'Machine Shoulder Press',
                 'muscle_group' => 'Shoulders',
                 'equipment' => 'Machine',
                 'difficulty' => 'Beginner',
@@ -59,7 +74,7 @@ class ExerciseSeeder extends Seeder
                 'safety_notes' => 'Start light — shoulder machines can strain the joint if loaded too heavy. Never lock your elbows at the top.',
             ],
             [
-                'name' => 'Leg Press',
+                'name' => 'Seated Leg Press',
                 'muscle_group' => 'Legs',
                 'equipment' => 'Machine',
                 'difficulty' => 'Beginner',
@@ -95,7 +110,7 @@ class ExerciseSeeder extends Seeder
                 'safety_notes' => 'Use a light weight to protect your knees and avoid locking them at the top.',
             ],
             [
-                'name' => 'Standing Calf Raise',
+                'name' => 'Seated Calf Raise',
                 'muscle_group' => 'Calves',
                 'equipment' => 'Machine',
                 'difficulty' => 'Beginner',
@@ -240,15 +255,55 @@ class ExerciseSeeder extends Seeder
             ],
         ];
 
+        $additionalExercises = [
+            ['Incline Machine Chest Press', 'Chest', 'Machine'],
+            ['Straight-Arm Pulldown', 'Back', 'Cable Machine'],
+            ['Cable Lateral Raise', 'Shoulders', 'Cable Machine'],
+            ['EZ Bar Curl', 'Biceps', 'EZ Bar'],
+            ['Straight Bar Cable Tricep Pushdown', 'Triceps', 'Cable Machine'],
+            ['Dumbbell Romanian Deadlift (RDL)', 'Hamstrings', 'Dumbbells'],
+            ['Abductor Machine', 'Hips', 'Machine'],
+            ['Light Cardio', 'Cardio', 'Treadmill or Bike', true],
+            ['Upper-Body Mobility', 'Mobility', 'None', true],
+            ['Seated Dumbbell Lateral Raise', 'Shoulders', 'Dumbbells'],
+            ['Machine Chest Fly', 'Chest', 'Machine'],
+            ['Dumbbell Hammer Curl', 'Biceps', 'Dumbbells'],
+            ['Dumbbell Overhead Tricep Extension (Unilateral)', 'Triceps', 'Dumbbells'],
+            ['Hack Squat', 'Quads', 'Machine'],
+            ['45-Degree Leg Press', 'Legs', 'Machine'],
+            ['Dumbbell Stiff Leg Deadlift', 'Hamstrings', 'Dumbbells'],
+            ['Lying Leg Curl', 'Hamstrings', 'Machine'],
+            ['Smith Machine Calf Raise', 'Calves', 'Smith Machine'],
+            ['Seated Bench Knee Tucks', 'Core', 'Bench'],
+        ];
+
+        foreach ($additionalExercises as $exercise) {
+            [$name, $muscleGroup, $equipment] = $exercise;
+            $isTimed = $exercise[3] ?? false;
+
+            $exercises[] = [
+                'name' => $name,
+                'muscle_group' => $muscleGroup,
+                'equipment' => $equipment,
+                'difficulty' => 'Beginner',
+                'is_timed' => $isTimed,
+                'setup_instructions' => 'Set up the equipment securely and choose a light starting weight that lets you use controlled form.',
+                'instructions' => 'Move through a comfortable full range of motion with control. Stop if you feel sharp pain.',
+                'breathing_technique' => 'Exhale during the effort and inhale as you return to the starting position.',
+                'common_mistakes' => 'Using momentum, shortening the range of motion, or increasing the load before form is consistent.',
+                'safety_notes' => 'Start light, keep the movement controlled, and adjust or stop if anything causes pain.',
+            ];
+        }
+
         $imagePaths = [
-            'Chest Press Machine' => 'images/exercises/chest-press-machine.png',
-            'Lat Pulldown' => 'images/exercises/lat-pulldown.png',
-            'Seated Cable Row' => 'images/exercises/seated-cable-row.png',
-            'Shoulder Press Machine' => 'images/exercises/shoulder-press-machine.png',
-            'Leg Press' => 'images/exercises/leg-press.png',
+            'Machine Chest Press' => 'images/exercises/chest-press-machine.png',
+            'Wide-Grip Lat Pulldown (Overhand Grip)' => 'images/exercises/lat-pulldown.png',
+            'Seated Machine Row' => 'images/exercises/seated-cable-row.png',
+            'Machine Shoulder Press' => 'images/exercises/shoulder-press-machine.png',
+            'Seated Leg Press' => 'images/exercises/leg-press.png',
             'Seated Leg Curl' => 'images/exercises/seated-leg-curl.png',
             'Leg Extension' => 'images/exercises/leg-extension.png',
-            'Standing Calf Raise' => 'images/exercises/standing-calf-raise.png',
+            'Seated Calf Raise' => 'images/exercises/standing-calf-raise.png',
             'Treadmill Walk' => 'images/exercises/treadmill-walk.png',
             'Full-Body Stretching' => 'images/exercises/full-body-stretching.png',
             'Light Mobility Exercises' => 'images/exercises/light-mobility.png',

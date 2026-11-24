@@ -72,7 +72,7 @@ class WorkoutPlanTest extends TestCase
     {
         $monday = WorkoutDay::where('day_name', 'Monday')->first();
         $plan = $monday->workoutDayExercises()->first();
-        $legPress = Exercise::where('name', 'Leg Press')->first();
+        $legPress = Exercise::where('name', 'Seated Leg Press')->first();
 
         $response = $this->actingAs($this->user())->patch(
             "/plan/days/{$monday->id}/exercises/{$plan->id}",
@@ -92,7 +92,7 @@ class WorkoutPlanTest extends TestCase
     {
         $monday = WorkoutDay::where('day_name', 'Monday')->first();
         $plan = $monday->workoutDayExercises()->orderBy('order')->skip(1)->first();
-        $latPulldown = Exercise::where('name', 'Lat Pulldown')->first();
+        $latPulldown = Exercise::where('name', 'Wide-Grip Lat Pulldown (Overhand Grip)')->first();
 
         $response = $this->actingAs($this->user())->patch(
             "/plan/days/{$monday->id}/exercises/{$plan->id}",
@@ -122,19 +122,19 @@ class WorkoutPlanTest extends TestCase
         $this->assertDatabaseMissing('workout_day_exercises', ['id' => $first->id]);
 
         $orders = $monday->workoutDayExercises()->orderBy('order')->pluck('order')->all();
-        $this->assertSame([1, 2, 3], $orders);
+        $this->assertSame(range(1, 6), $orders);
     }
 
     public function test_existing_exercise_can_be_added(): void
     {
         $tuesday = WorkoutDay::where('day_name', 'Tuesday')->first();
-        $plank = Exercise::where('name', 'Plank')->first();
+        $chestPress = Exercise::where('name', 'Machine Chest Press')->first();
 
         $response = $this->actingAs($this->user())->post(
             "/plan/days/{$tuesday->id}/exercises",
             [
                 'action' => 'existing',
-                'exercise_id' => $plank->id,
+                'exercise_id' => $chestPress->id,
                 'target_sets' => 2,
                 'target_reps' => '30 seconds',
                 'rest_seconds' => 45,
@@ -145,7 +145,7 @@ class WorkoutPlanTest extends TestCase
 
         $this->assertDatabaseHas('workout_day_exercises', [
             'workout_day_id' => $tuesday->id,
-            'exercise_id' => $plank->id,
+            'exercise_id' => $chestPress->id,
         ]);
     }
 

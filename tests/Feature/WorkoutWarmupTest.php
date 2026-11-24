@@ -44,7 +44,7 @@ class WorkoutWarmupTest extends TestCase
 
         $this->assertDatabaseHas('workout_sets', [
             'workout_session_id' => $session->id,
-            'exercise_id' => Exercise::where('name', 'Lat Pulldown')->firstOrFail()->id,
+            'exercise_id' => Exercise::where('name', 'Wide-Grip Lat Pulldown (Overhand Grip)')->firstOrFail()->id,
             'is_warmup' => 0,
         ]);
 
