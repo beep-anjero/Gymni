@@ -45,6 +45,17 @@
         @endforeach
     </div>
 
+    @if ($cooldown)
+        <div class="mt-6 rounded-2xl border border-sky-100 bg-sky-50 p-5">
+            <h2 class="text-sm font-semibold uppercase tracking-wide text-sky-800">Cool-down after your last set</h2>
+            <ul class="mt-2 space-y-1 text-sm text-sky-700">
+                @foreach ($cooldown as $step)
+                    <li>{{ $step }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     {{-- Finish / discard --}}
     <div class="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
         <div>

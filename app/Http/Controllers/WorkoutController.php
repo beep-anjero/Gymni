@@ -24,11 +24,14 @@ class WorkoutController extends Controller
                 ->first();
 
             $warmup = $today ? $this->warmupFor($today) : [];
+            $cooldown = $today ? $this->cooldownFor($today) : [];
 
-            return view('workout.start', compact('today', 'warmup'));
+            return view('workout.start', compact('today', 'warmup', 'cooldown'));
         }
 
-        return view('workout.index', $this->trackerData($session));
+        return view('workout.index', $this->trackerData($session) + [
+            'cooldown' => $this->cooldownFor($session->workoutDay),
+        ]);
     }
 
     public function start(Request $request)
@@ -239,33 +242,37 @@ class WorkoutController extends Controller
     private function warmupFor(WorkoutDay $day): array
     {
         $routines = [
-            'upper_body' => [
-                ['Treadmill Walk', 1, '5 minutes', 0],
-                ['Light Mobility Exercises', 1, '3 minutes', 0],
-                ['Incline Push-ups', 1, '8 reps', 60],
+            'Monday' => [
+                ['Treadmill Walk', 1, '5 minutes: easy-to-brisk pace', 0],
+                ['Light Mobility Exercises', 1, '6 reps each: arm circles, band pull-aparts, and thoracic rotations', 0],
+                ['Incline Push-ups', 1, '8 controlled reps', 60],
             ],
-            'lower_body' => [
-                ['Treadmill Walk', 1, '5 minutes', 0],
-                ['Light Mobility Exercises', 1, '3 minutes', 0],
-                ['Bodyweight Squats', 1, '10 reps', 60],
+            'Tuesday' => [
+                ['Treadmill Walk', 1, '5 minutes: easy-to-brisk pace', 0],
+                ['Light Mobility Exercises', 1, '6 reps each side: hip circles, leg swings, and ankle rocks', 0],
+                ['Bodyweight Squats', 1, '10 slow reps', 60],
             ],
-            'full_body' => [
-                ['Treadmill Walk', 1, '5 minutes', 0],
-                ['Light Mobility Exercises', 1, '3 minutes', 0],
+            'Wednesday' => [
+                ['Treadmill Walk', 1, '5 minutes: conversational pace', 0],
+                ['Light Mobility Exercises', 1, '8 reps each: cat-cow, open-book rotations, and wall slides', 0],
             ],
-            'cardio_core' => [
-                ['Treadmill Walk', 1, '5 minutes', 0],
-                ['Light Mobility Exercises', 1, '3 minutes', 0],
+            'Thursday' => [
+                ['Treadmill Walk', 1, '5 minutes: easy-to-brisk pace', 0],
+                ['Light Mobility Exercises', 1, '6 reps each: scapular wall slides, band pull-aparts, and arm circles', 0],
+                ['Incline Push-ups', 1, '8 controlled reps', 60],
             ],
-            'recovery' => [
-                ['Light Mobility Exercises', 1, '5 minutes', 0],
+            'Friday' => [
+                ['Treadmill Walk', 1, '5 minutes: easy-to-brisk pace', 0],
+                ['Light Mobility Exercises', 1, '6 reps each side: hip circles, hamstring sweeps, and ankle rocks', 0],
+                ['Bodyweight Squats', 1, '10 slow reps', 60],
             ],
-            'optional' => [
-                ['Light Mobility Exercises', 1, '3 minutes', 0],
+            'Saturday' => [
+                ['Treadmill Walk', 1, '5 minutes: conversational pace', 0],
+                ['Light Mobility Exercises', 1, '8 reps each: cat-cow, shoulder pass-throughs, and hip switches', 0],
             ],
         ];
 
-        $entries = $routines[$day->day_type] ?? [
+        $entries = $routines[$day->day_name] ?? [
             ['Treadmill Walk', 1, '5 minutes', 0],
             ['Light Mobility Exercises', 1, '3 minutes', 0],
         ];
@@ -286,5 +293,19 @@ class WorkoutController extends Controller
         }
 
         return $warmup;
+    }
+
+    private function cooldownFor(WorkoutDay $day): array
+    {
+        $routines = [
+            'Monday' => ['3–5 minutes of easy walking, then 30 seconds each of doorway chest stretch, lat stretch, and cross-body shoulder stretch per side.'],
+            'Tuesday' => ['3–5 minutes of easy walking, then 30 seconds each of standing quad stretch, hamstring stretch, calf stretch, and kneeling hip-flexor stretch per side.'],
+            'Wednesday' => ['3 minutes of very easy walking or cycling, then 30 seconds each of child’s pose, doorway chest stretch, and open-book rotation per side.'],
+            'Thursday' => ['3–5 minutes of easy walking, then 30 seconds each of doorway chest stretch, upper-back hug stretch, and overhead tricep/lat stretch per side.'],
+            'Friday' => ['3–5 minutes of easy walking, then 30 seconds each of hamstring stretch, figure-four glute stretch, calf stretch, and kneeling hip-flexor stretch per side.'],
+            'Saturday' => ['3 minutes of very easy walking or cycling, then 30 seconds each of child’s pose, figure-four glute stretch, and gentle neck stretch per side.'],
+        ];
+
+        return $routines[$day->day_name] ?? ['3–5 minutes of easy walking followed by gentle full-body stretches.'];
     }
 }

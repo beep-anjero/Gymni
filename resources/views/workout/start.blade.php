@@ -18,10 +18,21 @@
 
             @if ($warmup)
                 <div class="mt-5 rounded-xl bg-amber-50 px-4 py-3">
-                    <p class="text-sm font-semibold text-amber-800">Warm-up first</p>
+                    <p class="text-sm font-semibold text-amber-800">Warm-up first · day-specific</p>
                     <ul class="mt-1 space-y-0.5 text-sm text-amber-700">
                         @foreach ($warmup as $entry)
                             <li>{{ $entry['exercise']->name }} · {{ $entry['target_sets'] }} × {{ $entry['target_reps'] }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
+            @if ($cooldown)
+                <div class="mt-3 rounded-xl bg-sky-50 px-4 py-3">
+                    <p class="text-sm font-semibold text-sky-800">Cool-down after your last set</p>
+                    <ul class="mt-1 space-y-0.5 text-sm text-sky-700">
+                        @foreach ($cooldown as $step)
+                            <li>{{ $step }}</li>
                         @endforeach
                     </ul>
                 </div>
