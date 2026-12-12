@@ -1,0 +1,967 @@
+{
+    "days": [
+        {
+            "day_name": "Monday",
+            "day_type": "push",
+            "description": "Push — PPL x UL. Rest 2–3 minutes on the first 2 compound lifts and 60–90 seconds on the remaining movements.",
+            "sort_order": 1,
+            "exercises": [
+                {
+                    "name": "Incline Machine Chest Press",
+                    "target_sets": 3,
+                    "target_reps": "8–12 reps",
+                    "rest_seconds": 150
+                },
+                {
+                    "name": "Machine Shoulder Press",
+                    "target_sets": 3,
+                    "target_reps": "8–12 reps",
+                    "rest_seconds": 150
+                },
+                {
+                    "name": "Machine Chest Fly",
+                    "target_sets": 3,
+                    "target_reps": "12–15 reps",
+                    "rest_seconds": 75
+                },
+                {
+                    "name": "Cable Lateral Raise",
+                    "target_sets": 3,
+                    "target_reps": "12–15 reps",
+                    "rest_seconds": 75
+                },
+                {
+                    "name": "Straight Bar Cable Tricep Pushdown",
+                    "target_sets": 3,
+                    "target_reps": "10–12 reps",
+                    "rest_seconds": 75
+                },
+                {
+                    "name": "Dumbbell Overhead Tricep Extension (Unilateral)",
+                    "target_sets": 3,
+                    "target_reps": "10–12 reps",
+                    "rest_seconds": 75
+                }
+            ],
+            "warmup": [],
+            "cooldown": [
+                "3–5 minutes of easy walking, then 30 seconds each of doorway chest stretch, lat stretch, and cross-body shoulder stretch per side."
+            ]
+        },
+        {
+            "day_name": "Tuesday",
+            "day_type": "pull",
+            "description": "Pull — PPL x UL. Rest 2–3 minutes on the first 2 compound lifts and 60–90 seconds on the remaining movements.",
+            "sort_order": 2,
+            "exercises": [
+                {
+                    "name": "Wide-Grip Lat Pulldown (Overhand Grip)",
+                    "target_sets": 3,
+                    "target_reps": "8–12 reps",
+                    "rest_seconds": 150
+                },
+                {
+                    "name": "Seated Machine Row",
+                    "target_sets": 3,
+                    "target_reps": "8–12 reps",
+                    "rest_seconds": 150
+                },
+                {
+                    "name": "Straight-Arm Pulldown",
+                    "target_sets": 3,
+                    "target_reps": "12–15 reps",
+                    "rest_seconds": 75
+                },
+                {
+                    "name": "Cable Face Pulls",
+                    "target_sets": 3,
+                    "target_reps": "12–15 reps",
+                    "rest_seconds": 75
+                },
+                {
+                    "name": "EZ Bar Curl",
+                    "target_sets": 3,
+                    "target_reps": "10–12 reps",
+                    "rest_seconds": 75
+                },
+                {
+                    "name": "Dumbbell Hammer Curl",
+                    "target_sets": 3,
+                    "target_reps": "10–12 reps",
+                    "rest_seconds": 75
+                }
+            ],
+            "warmup": [],
+            "cooldown": [
+                "3–5 minutes of easy walking, then gentle upper-back and lat stretches."
+            ]
+        },
+        {
+            "day_name": "Wednesday",
+            "day_type": "legs",
+            "description": "Legs — PPL x UL. Rest 2–3 minutes on the first 2 compound lifts and 60–90 seconds on the remaining movements.",
+            "sort_order": 3,
+            "exercises": [
+                {
+                    "name": "Hack Squat",
+                    "target_sets": 3,
+                    "target_reps": "8–12 reps",
+                    "rest_seconds": 150
+                },
+                {
+                    "name": "Seated Leg Press",
+                    "target_sets": 3,
+                    "target_reps": "10–12 reps",
+                    "rest_seconds": 150
+                },
+                {
+                    "name": "Seated Leg Curl",
+                    "target_sets": 3,
+                    "target_reps": "10–12 reps",
+                    "rest_seconds": 75
+                },
+                {
+                    "name": "Abductor Machine",
+                    "target_sets": 3,
+                    "target_reps": "12–15 reps",
+                    "rest_seconds": 75
+                },
+                {
+                    "name": "Seated Calf Raise",
+                    "target_sets": 3,
+                    "target_reps": "12–15 reps",
+                    "rest_seconds": 75
+                },
+                {
+                    "name": "Planks",
+                    "target_sets": 3,
+                    "target_reps": "30–60 seconds",
+                    "rest_seconds": 75
+                }
+            ],
+            "warmup": [],
+            "cooldown": [
+                "3–5 minutes of easy walking, then 30 seconds each of standing quad stretch, hamstring stretch, calf stretch, and kneeling hip-flexor stretch per side."
+            ]
+        },
+        {
+            "day_name": "Thursday",
+            "day_type": "upper",
+            "description": "Upper — PPL x UL. Rest 2–3 minutes on the first 2 compound lifts and 60–90 seconds on the remaining movements. Exercise 2 can be Wide-Grip Lat Pulldown (Overhand Grip) or Seated Machine Row.",
+            "sort_order": 4,
+            "exercises": [
+                {
+                    "name": "Machine Chest Press",
+                    "target_sets": 3,
+                    "target_reps": "8–12 reps",
+                    "rest_seconds": 150
+                },
+                {
+                    "name": "Wide-Grip Lat Pulldown (Overhand Grip)",
+                    "target_sets": 3,
+                    "target_reps": "8–12 reps",
+                    "rest_seconds": 150
+                },
+                {
+                    "name": "Straight-Arm Pulldown",
+                    "target_sets": 3,
+                    "target_reps": "12–15 reps",
+                    "rest_seconds": 75
+                },
+                {
+                    "name": "Seated Dumbbell Lateral Raise",
+                    "target_sets": 4,
+                    "target_reps": "12–15 reps",
+                    "rest_seconds": 75
+                },
+                {
+                    "name": "Preacher Curl",
+                    "target_sets": 3,
+                    "target_reps": "10–12 reps",
+                    "rest_seconds": 75
+                },
+                {
+                    "name": "Dumbbell Overhead Tricep Extension (Unilateral)",
+                    "target_sets": 3,
+                    "target_reps": "10–12 reps",
+                    "rest_seconds": 75
+                }
+            ],
+            "warmup": [],
+            "cooldown": [
+                "3–5 minutes of easy walking, then 30 seconds each of doorway chest stretch, upper-back hug stretch, and overhead tricep/lat stretch per side."
+            ]
+        },
+        {
+            "day_name": "Friday",
+            "day_type": "lower",
+            "description": "Lower — PPL x UL. Rest 2–3 minutes on the first 2 compound lifts and 60–90 seconds on the remaining movements.",
+            "sort_order": 5,
+            "exercises": [
+                {
+                    "name": "45-Degree Leg Press",
+                    "target_sets": 3,
+                    "target_reps": "8–12 reps",
+                    "rest_seconds": 150
+                },
+                {
+                    "name": "Dumbbell Romanian Deadlift (RDL)",
+                    "target_sets": 3,
+                    "target_reps": "10–12 reps",
+                    "rest_seconds": 150
+                },
+                {
+                    "name": "Leg Extension",
+                    "target_sets": 3,
+                    "target_reps": "12–15 reps",
+                    "rest_seconds": 75
+                },
+                {
+                    "name": "Lying Leg Curl",
+                    "target_sets": 3,
+                    "target_reps": "10–12 reps",
+                    "rest_seconds": 75
+                },
+                {
+                    "name": "Smith Machine Calf Raise",
+                    "target_sets": 3,
+                    "target_reps": "12–15 reps",
+                    "rest_seconds": 75
+                },
+                {
+                    "name": "Seated Bench Knee Tucks",
+                    "target_sets": 3,
+                    "target_reps": "12–15 reps",
+                    "rest_seconds": 75
+                }
+            ],
+            "warmup": [],
+            "cooldown": [
+                "3–5 minutes of easy walking, then 30 seconds each of hamstring stretch, figure-four glute stretch, calf stretch, and kneeling hip-flexor stretch per side."
+            ]
+        },
+        {
+            "day_name": "Saturday",
+            "day_type": "recovery",
+            "description": "20–30 minutes of light cardio plus 10 minutes of upper-body mobility.",
+            "sort_order": 6,
+            "exercises": [
+                {
+                    "name": "Light Cardio",
+                    "target_sets": 1,
+                    "target_reps": "20–30 minutes",
+                    "rest_seconds": 0
+                },
+                {
+                    "name": "Upper-Body Mobility",
+                    "target_sets": 1,
+                    "target_reps": "10 minutes",
+                    "rest_seconds": 0
+                }
+            ],
+            "warmup": [],
+            "cooldown": [
+                "3 minutes of very easy walking or cycling, then 30 seconds each of child’s pose, figure-four glute stretch, and gentle neck stretch per side."
+            ]
+        },
+        {
+            "day_name": "Sunday",
+            "day_type": "rest",
+            "description": "Full rest.",
+            "sort_order": 7,
+            "exercises": [],
+            "warmup": [],
+            "cooldown": []
+        }
+    ],
+    "exercises": [
+        {
+            "name": "Machine Chest Press",
+            "muscle_group": "Chest",
+            "equipment": "Machine",
+            "difficulty": "Beginner",
+            "is_timed": false,
+            "setup_instructions": "Adjust the seat so the handles are level with the middle of your chest. Sit back against the pad with your feet flat on the floor.",
+            "instructions": "1. Grip the handles and push them forward until your arms are almost straight (do not lock your elbows).\n2. Pause for one second and squeeze your chest.\n3. Slowly return to the starting position while keeping the movement controlled.",
+            "breathing_technique": "Exhale as you push the handles forward, and inhale as you return them.",
+            "common_mistakes": "Arching your back off the pad.\nLetting the weight stack slam down between reps.\nOnly doing half the range of motion.\nShrugging your shoulders up toward your ears.",
+            "safety_notes": "Start with a light weight until you are comfortable with the movement. Keep your back against the pad at all times and never lock your elbows.",
+            "image_path": "assets/images/exercises/chest-press-machine.png"
+        },
+        {
+            "name": "Wide-Grip Lat Pulldown (Overhand Grip)",
+            "muscle_group": "Back",
+            "equipment": "Cable Machine",
+            "difficulty": "Beginner",
+            "is_timed": false,
+            "setup_instructions": "Adjust the thigh pad so it sits snugly over your legs to stop you lifting off the seat. Grip the bar slightly wider than shoulder width with palms facing forward.",
+            "instructions": "1. Pull the bar down smoothly to the top of your chest.\n2. Squeeze your shoulder blades together at the bottom.\n3. Slowly let the bar rise back up with control.",
+            "breathing_technique": "Exhale as you pull the bar down, and inhale as it returns up.",
+            "common_mistakes": "Leaning too far back and turning it into a row.\nPulling the bar behind your neck.\nUsing momentum to swing the weight down.",
+            "safety_notes": "Always pull the bar to your upper chest, never behind your head. Keep the movement slow and controlled.",
+            "image_path": "assets/images/exercises/lat-pulldown.png"
+        },
+        {
+            "name": "Seated Machine Row",
+            "muscle_group": "Back",
+            "equipment": "Cable Machine",
+            "difficulty": "Beginner",
+            "is_timed": false,
+            "setup_instructions": "Sit with your feet on the platform and knees slightly bent. Grip the handle, sit tall, and keep your chest up.",
+            "instructions": "1. Pull the handle toward your stomach while squeezing your shoulder blades together.\n2. Pause for one second.\n3. Slowly extend your arms back out without letting your lower back round.",
+            "breathing_technique": "Exhale as you pull the handle in, and inhale as you extend your arms.",
+            "common_mistakes": "Rounding your lower back.\nRocking your torso back and forth for momentum.\nShrugging your shoulders up.",
+            "safety_notes": "Keep your spine neutral throughout. Avoid locking your knees and do not jerk the weight.",
+            "image_path": "assets/images/exercises/seated-cable-row.png"
+        },
+        {
+            "name": "Machine Shoulder Press",
+            "muscle_group": "Shoulders",
+            "equipment": "Machine",
+            "difficulty": "Beginner",
+            "is_timed": false,
+            "setup_instructions": "Adjust the seat so the handles are at shoulder height. Sit back against the pad and grip the handles.",
+            "instructions": "1. Press the handles up until your arms are extended but not locked.\n2. Pause briefly at the top.\n3. Lower the handles back down slowly to shoulder height.",
+            "breathing_technique": "Exhale as you press up, and inhale as you lower the handles.",
+            "common_mistakes": "Pushing with your legs to lift the weight.\nArching your back.\nLowering the weight too quickly.",
+            "safety_notes": "Start light — shoulder machines can strain the joint if loaded too heavy. Never lock your elbows at the top.",
+            "image_path": "assets/images/exercises/shoulder-press-machine.png"
+        },
+        {
+            "name": "Seated Leg Press",
+            "muscle_group": "Legs",
+            "equipment": "Machine",
+            "difficulty": "Beginner",
+            "is_timed": false,
+            "setup_instructions": "Sit in the machine and place your feet shoulder-width apart on the platform. Release the safety handles once you are ready.",
+            "instructions": "1. Lower the platform by bending your knees until they reach about a 90-degree angle.\n2. Push the platform back up without locking your knees.\n3. Keep your feet flat on the platform the whole time.",
+            "breathing_technique": "Exhale as you push the platform away, and inhale as you lower it.",
+            "common_mistakes": "Locking your knees at the top.\nLetting your knees cave inward.\nLowering so deep that your hips lift off the seat.",
+            "safety_notes": "Keep your knees in line with your toes. Always engage the safety stops before getting out of the machine.",
+            "image_path": "assets/images/exercises/leg-press.png"
+        },
+        {
+            "name": "Seated Leg Curl",
+            "muscle_group": "Hamstrings",
+            "equipment": "Machine",
+            "difficulty": "Beginner",
+            "is_timed": false,
+            "setup_instructions": "Adjust the machine so your knees line up with the pivot point. Sit down and position the ankle pad just above your heels.",
+            "instructions": "1. Curl the pad down by bending your knees.\n2. Squeeze your hamstrings at the bottom.\n3. Return to the start position slowly.",
+            "breathing_technique": "Exhale as you curl the pad down, and inhale as you return.",
+            "common_mistakes": "Using momentum to swing the pad.\nOnly doing a partial range of motion.\nLifting your hips off the seat.",
+            "safety_notes": "Keep your hips pressed into the seat and use a controlled tempo.",
+            "image_path": "assets/images/exercises/seated-leg-curl.png"
+        },
+        {
+            "name": "Leg Extension",
+            "muscle_group": "Quads",
+            "equipment": "Machine",
+            "difficulty": "Beginner",
+            "is_timed": false,
+            "setup_instructions": "Adjust the seat so your knees align with the machine pivot. Position the shin pad just above your ankles.",
+            "instructions": "1. Extend your legs until they are straight but not locked.\n2. Pause and squeeze your thigh muscles at the top.\n3. Lower the weight back down slowly.",
+            "breathing_technique": "Exhale as you straighten your legs, and inhale as you lower the weight.",
+            "common_mistakes": "Kicking the weight up with momentum.\nLocking your knees hard at the top.\nRaising your hips off the seat.",
+            "safety_notes": "Use a light weight to protect your knees and avoid locking them at the top.",
+            "image_path": "assets/images/exercises/leg-extension.png"
+        },
+        {
+            "name": "Seated Calf Raise",
+            "muscle_group": "Calves",
+            "equipment": "Machine",
+            "difficulty": "Beginner",
+            "is_timed": false,
+            "setup_instructions": "Place the balls of your feet on the edge of the platform and position your shoulders under the pads. Hold the handles for balance.",
+            "instructions": "1. Rise up onto your toes as high as you can.\n2. Pause for one second at the top.\n3. Slowly lower your heels below the platform for a full stretch.",
+            "breathing_technique": "Exhale as you rise onto your toes, and inhale as you lower.",
+            "common_mistakes": "Bouncing at the bottom.\nUsing only a partial range of motion.\nBending your knees during the movement.",
+            "safety_notes": "Hold the handles for balance and move through a full, slow range of motion.",
+            "image_path": "assets/images/exercises/standing-calf-raise.png"
+        },
+        {
+            "name": "Treadmill Walk",
+            "muscle_group": "Cardio",
+            "equipment": "Treadmill",
+            "difficulty": "Beginner",
+            "is_timed": true,
+            "setup_instructions": "Step onto the side rails and attach the safety clip to your clothing. Start the belt at a slow walking speed before stepping on.",
+            "instructions": "1. Start walking at a comfortable pace.\n2. Gradually increase to a brisk walk or very light jog.\n3. Continue for 15-20 minutes.\n4. Slow the belt down for a 2-minute cool-down before stepping off.",
+            "breathing_technique": "Keep a steady, rhythmic breathing pattern. You should be able to hold a conversation.",
+            "common_mistakes": "Holding the rails and leaning on them.\nLooking down at your feet.\nStarting too fast and tiring quickly.",
+            "safety_notes": "Always attach the safety clip. Never jump off a moving belt — slow it down first.",
+            "image_path": "assets/images/exercises/treadmill-walk.png"
+        },
+        {
+            "name": "Full-Body Stretching",
+            "muscle_group": "Flexibility",
+            "equipment": "None",
+            "difficulty": "Beginner",
+            "is_timed": true,
+            "setup_instructions": "Find an open space with enough room to move freely.",
+            "instructions": "1. Stretch the main muscles you trained: hamstrings, quads, chest, shoulders, and back.\n2. Hold each stretch for 20-30 seconds.\n3. Breathe slowly and relax deeper into each stretch.\n4. Spend 5-10 minutes in total.",
+            "breathing_technique": "Take slow, deep breaths and exhale to relax deeper into each stretch.",
+            "common_mistakes": "Bouncing while stretching.\nHolding your breath.\nPushing into sharp pain.",
+            "safety_notes": "Stretch only to a mild pulling sensation — never into pain.",
+            "image_path": "assets/images/exercises/full-body-stretching.png"
+        },
+        {
+            "name": "Light Mobility Exercises",
+            "muscle_group": "Full Body",
+            "equipment": "None",
+            "difficulty": "Beginner",
+            "is_timed": true,
+            "setup_instructions": "Find an open space. Stand tall with relaxed shoulders.",
+            "instructions": "1. Perform gentle arm circles, hip circles, and leg swings.\n2. Add cat-cow stretches on the floor for your spine.\n3. Move each joint through its full comfortable range.\n4. Continue for 5-10 minutes.",
+            "breathing_technique": "Breathe naturally and continuously — never hold your breath.",
+            "common_mistakes": "Rushing through the movements.\nForcing a joint beyond its comfortable range.",
+            "safety_notes": "Keep all movements smooth and within a pain-free range.",
+            "image_path": "assets/images/exercises/light-mobility.png"
+        },
+        {
+            "name": "Bodyweight Squats",
+            "muscle_group": "Legs",
+            "equipment": "Bodyweight",
+            "difficulty": "Beginner",
+            "is_timed": false,
+            "setup_instructions": "Stand with your feet shoulder-width apart and toes pointed slightly outward. Extend your arms straight in front of you.",
+            "instructions": "1. Sit your hips back and down as if sitting into a chair.\n2. Lower until your thighs are parallel to the floor (or as far as comfortable).\n3. Push through your heels to stand back up.",
+            "breathing_technique": "Inhale as you lower down, and exhale as you stand up.",
+            "common_mistakes": "Letting your knees cave inward.\nHeels lifting off the floor.\nRounding your back.\nNot going deep enough.",
+            "safety_notes": "Keep your chest up and your knees tracking over your toes.",
+            "image_path": "assets/images/exercises/bodyweight-squats.png"
+        },
+        {
+            "name": "Incline Push-ups",
+            "muscle_group": "Chest",
+            "equipment": "Bodyweight",
+            "difficulty": "Beginner",
+            "is_timed": false,
+            "setup_instructions": "Place your hands on a sturdy elevated surface such as a bench or a bar. Step your feet back so your body forms a straight line.",
+            "instructions": "1. Lower your chest toward the surface while keeping your body straight.\n2. Keep your elbows at about a 45-degree angle from your body.\n3. Push back up to the starting position.",
+            "breathing_technique": "Inhale as you lower your chest, and exhale as you push up.",
+            "common_mistakes": "Letting your hips sag.\nFlaring your elbows straight out.\nDoing shallow half reps.",
+            "safety_notes": "Keep your core tight and use a stable surface that cannot tip over.",
+            "image_path": "assets/images/exercises/incline-push-ups.png"
+        },
+        {
+            "name": "Dumbbell Rows",
+            "muscle_group": "Back",
+            "equipment": "Dumbbells",
+            "difficulty": "Beginner",
+            "is_timed": false,
+            "setup_instructions": "Place one hand and one knee on a bench so your back is flat. Hold a dumbbell in the other hand with your arm hanging straight down.",
+            "instructions": "1. Pull the dumbbell up toward your hip, keeping your elbow close to your body.\n2. Squeeze your back at the top.\n3. Lower the dumbbell slowly back down.",
+            "breathing_technique": "Exhale as you pull the dumbbell up, and inhale as you lower it.",
+            "common_mistakes": "Twisting your torso.\nShrugging your shoulder up.\nUsing momentum to swing the weight.",
+            "safety_notes": "Keep your back flat and start with a light dumbbell until your form feels stable.",
+            "image_path": "assets/images/exercises/dumbbell-rows.png"
+        },
+        {
+            "name": "Glute Bridges",
+            "muscle_group": "Glutes",
+            "equipment": "Bodyweight",
+            "difficulty": "Beginner",
+            "is_timed": false,
+            "setup_instructions": "Lie on your back with your knees bent and feet flat on the floor. Rest your arms at your sides.",
+            "instructions": "1. Squeeze your glutes and lift your hips until your body forms a straight line from knees to shoulders.\n2. Pause for one second at the top.\n3. Lower your hips back down slowly.",
+            "breathing_technique": "Exhale as you lift your hips, and inhale as you lower them.",
+            "common_mistakes": "Overarching your lower back at the top.\nPushing through your legs instead of squeezing your glutes.",
+            "safety_notes": "Keep your neck and shoulders relaxed on the floor throughout.",
+            "image_path": "assets/images/exercises/glute-bridges.png"
+        },
+        {
+            "name": "Planks",
+            "muscle_group": "Core",
+            "equipment": "Bodyweight",
+            "difficulty": "Beginner",
+            "is_timed": true,
+            "setup_instructions": "Place your forearms on the floor with your elbows directly under your shoulders. Extend your legs back so your body forms a straight line.",
+            "instructions": "1. Brace your core and squeeze your glutes.\n2. Hold your body in a straight line without letting your hips drop.\n3. Hold for 20-30 seconds, then lower your knees to rest.",
+            "breathing_technique": "Breathe steadily throughout the hold — do not hold your breath.",
+            "common_mistakes": "Letting your hips sag.\nPiking your hips up high.\nHolding your breath.",
+            "safety_notes": "Stop and rest if you feel any pain in your lower back.",
+            "image_path": "assets/images/exercises/plank.png"
+        },
+        {
+            "name": "Dead Bug",
+            "muscle_group": "Core",
+            "equipment": "Bodyweight",
+            "difficulty": "Beginner",
+            "is_timed": false,
+            "setup_instructions": "Lie on your back with your arms pointing up and your knees bent at 90 degrees over your hips.",
+            "instructions": "1. Slowly lower your right arm overhead and your left leg toward the floor.\n2. Return to the starting position.\n3. Repeat on the opposite side.\n4. Keep your lower back pressed into the floor throughout.",
+            "breathing_technique": "Exhale as your arm and leg extend away from you.",
+            "common_mistakes": "Letting your lower back arch off the floor.\nMoving too quickly.",
+            "safety_notes": "Keep the movement slow and controlled, and keep your back flat.",
+            "image_path": "assets/images/exercises/dead-bug.png"
+        },
+        {
+            "name": "Bird Dog",
+            "muscle_group": "Core",
+            "equipment": "Bodyweight",
+            "difficulty": "Beginner",
+            "is_timed": false,
+            "setup_instructions": "Start on your hands and knees with your wrists under your shoulders and knees under your hips.",
+            "instructions": "1. Extend your right arm forward and your left leg back.\n2. Hold briefly with your hips level.\n3. Return to center and switch sides.\n4. Keep your back flat and your hips square.",
+            "breathing_technique": "Exhale as you extend your arm and leg.",
+            "common_mistakes": "Rotating your hips open.\nArching your back.\nRushing through the movement.",
+            "safety_notes": "Move slowly and keep your spine neutral throughout.",
+            "image_path": "assets/images/exercises/bird-dog.png"
+        },
+        {
+            "name": "Recovery Walk",
+            "muscle_group": "Cardio",
+            "equipment": "None",
+            "difficulty": "Beginner",
+            "is_timed": true,
+            "setup_instructions": "Wear comfortable shoes and pick an easy, flat walking route.",
+            "instructions": "1. Walk at a relaxed, easy pace.\n2. Keep going for 20-30 minutes.\n3. Focus on staying loose and breathing naturally.",
+            "breathing_technique": "Breathe naturally and keep the pace easy enough to talk.",
+            "common_mistakes": "Turning a recovery walk into a hard workout.",
+            "safety_notes": "Choose a safe route, stay hydrated, and keep the pace comfortable.",
+            "image_path": "assets/images/exercises/recovery-walk.png"
+        },
+        {
+            "name": "Cable Face Pulls",
+            "muscle_group": "Rear Delts / Upper Back",
+            "equipment": "Cable Machine",
+            "difficulty": "Beginner",
+            "is_timed": false,
+            "setup_instructions": "Set up the equipment securely and choose a light starting weight that lets you use controlled form.",
+            "instructions": "Move through a comfortable full range of motion with control. Stop if you feel sharp pain.",
+            "breathing_technique": "Exhale during the effort and inhale as you return to the starting position.",
+            "common_mistakes": "Using momentum, shortening the range of motion, or increasing the load before form is consistent.",
+            "safety_notes": "Start light, keep the movement controlled, and adjust or stop if anything causes pain.",
+            "image_path": null
+        },
+        {
+            "name": "Preacher Curl",
+            "muscle_group": "Biceps",
+            "equipment": "Preacher Bench",
+            "difficulty": "Beginner",
+            "is_timed": false,
+            "setup_instructions": "Set up the equipment securely and choose a light starting weight that lets you use controlled form.",
+            "instructions": "Move through a comfortable full range of motion with control. Stop if you feel sharp pain.",
+            "breathing_technique": "Exhale during the effort and inhale as you return to the starting position.",
+            "common_mistakes": "Using momentum, shortening the range of motion, or increasing the load before form is consistent.",
+            "safety_notes": "Start light, keep the movement controlled, and adjust or stop if anything causes pain.",
+            "image_path": null
+        },
+        {
+            "name": "Incline Machine Chest Press",
+            "muscle_group": "Chest",
+            "equipment": "Machine",
+            "difficulty": "Beginner",
+            "is_timed": false,
+            "setup_instructions": "Set up the equipment securely and choose a light starting weight that lets you use controlled form.",
+            "instructions": "Move through a comfortable full range of motion with control. Stop if you feel sharp pain.",
+            "breathing_technique": "Exhale during the effort and inhale as you return to the starting position.",
+            "common_mistakes": "Using momentum, shortening the range of motion, or increasing the load before form is consistent.",
+            "safety_notes": "Start light, keep the movement controlled, and adjust or stop if anything causes pain.",
+            "image_path": "assets/images/exercises/incline-machine-chest-press.png"
+        },
+        {
+            "name": "Straight-Arm Pulldown",
+            "muscle_group": "Back",
+            "equipment": "Cable Machine",
+            "difficulty": "Beginner",
+            "is_timed": false,
+            "setup_instructions": "Set up the equipment securely and choose a light starting weight that lets you use controlled form.",
+            "instructions": "Move through a comfortable full range of motion with control. Stop if you feel sharp pain.",
+            "breathing_technique": "Exhale during the effort and inhale as you return to the starting position.",
+            "common_mistakes": "Using momentum, shortening the range of motion, or increasing the load before form is consistent.",
+            "safety_notes": "Start light, keep the movement controlled, and adjust or stop if anything causes pain.",
+            "image_path": "assets/images/exercises/straight-arm-pulldown.png"
+        },
+        {
+            "name": "Cable Lateral Raise",
+            "muscle_group": "Shoulders",
+            "equipment": "Cable Machine",
+            "difficulty": "Beginner",
+            "is_timed": false,
+            "setup_instructions": "Set up the equipment securely and choose a light starting weight that lets you use controlled form.",
+            "instructions": "Move through a comfortable full range of motion with control. Stop if you feel sharp pain.",
+            "breathing_technique": "Exhale during the effort and inhale as you return to the starting position.",
+            "common_mistakes": "Using momentum, shortening the range of motion, or increasing the load before form is consistent.",
+            "safety_notes": "Start light, keep the movement controlled, and adjust or stop if anything causes pain.",
+            "image_path": "assets/images/exercises/cable-lateral-raise.jpg"
+        },
+        {
+            "name": "EZ Bar Curl",
+            "muscle_group": "Biceps",
+            "equipment": "EZ Bar",
+            "difficulty": "Beginner",
+            "is_timed": false,
+            "setup_instructions": "Set up the equipment securely and choose a light starting weight that lets you use controlled form.",
+            "instructions": "Move through a comfortable full range of motion with control. Stop if you feel sharp pain.",
+            "breathing_technique": "Exhale during the effort and inhale as you return to the starting position.",
+            "common_mistakes": "Using momentum, shortening the range of motion, or increasing the load before form is consistent.",
+            "safety_notes": "Start light, keep the movement controlled, and adjust or stop if anything causes pain.",
+            "image_path": "assets/images/exercises/ez-bar-curl.jpg"
+        },
+        {
+            "name": "Straight Bar Cable Tricep Pushdown",
+            "muscle_group": "Triceps",
+            "equipment": "Cable Machine",
+            "difficulty": "Beginner",
+            "is_timed": false,
+            "setup_instructions": "Set up the equipment securely and choose a light starting weight that lets you use controlled form.",
+            "instructions": "Move through a comfortable full range of motion with control. Stop if you feel sharp pain.",
+            "breathing_technique": "Exhale during the effort and inhale as you return to the starting position.",
+            "common_mistakes": "Using momentum, shortening the range of motion, or increasing the load before form is consistent.",
+            "safety_notes": "Start light, keep the movement controlled, and adjust or stop if anything causes pain.",
+            "image_path": "assets/images/exercises/straight-bar-cable-tricep-pushdown.jpg"
+        },
+        {
+            "name": "Dumbbell Romanian Deadlift (RDL)",
+            "muscle_group": "Hamstrings",
+            "equipment": "Dumbbells",
+            "difficulty": "Beginner",
+            "is_timed": false,
+            "setup_instructions": "Set up the equipment securely and choose a light starting weight that lets you use controlled form.",
+            "instructions": "Move through a comfortable full range of motion with control. Stop if you feel sharp pain.",
+            "breathing_technique": "Exhale during the effort and inhale as you return to the starting position.",
+            "common_mistakes": "Using momentum, shortening the range of motion, or increasing the load before form is consistent.",
+            "safety_notes": "Start light, keep the movement controlled, and adjust or stop if anything causes pain.",
+            "image_path": "assets/images/exercises/dumbbell-romanian-deadlift.png"
+        },
+        {
+            "name": "Abductor Machine",
+            "muscle_group": "Hips",
+            "equipment": "Machine",
+            "difficulty": "Beginner",
+            "is_timed": false,
+            "setup_instructions": "Set up the equipment securely and choose a light starting weight that lets you use controlled form.",
+            "instructions": "Move through a comfortable full range of motion with control. Stop if you feel sharp pain.",
+            "breathing_technique": "Exhale during the effort and inhale as you return to the starting position.",
+            "common_mistakes": "Using momentum, shortening the range of motion, or increasing the load before form is consistent.",
+            "safety_notes": "Start light, keep the movement controlled, and adjust or stop if anything causes pain.",
+            "image_path": "assets/images/exercises/hip-abduction.png"
+        },
+        {
+            "name": "Light Cardio",
+            "muscle_group": "Cardio",
+            "equipment": "Treadmill or Bike",
+            "difficulty": "Beginner",
+            "is_timed": true,
+            "setup_instructions": "Set up the equipment securely and choose a light starting weight that lets you use controlled form.",
+            "instructions": "Move through a comfortable full range of motion with control. Stop if you feel sharp pain.",
+            "breathing_technique": "Exhale during the effort and inhale as you return to the starting position.",
+            "common_mistakes": "Using momentum, shortening the range of motion, or increasing the load before form is consistent.",
+            "safety_notes": "Start light, keep the movement controlled, and adjust or stop if anything causes pain.",
+            "image_path": "assets/images/exercises/treadmill-incline-walk.png"
+        },
+        {
+            "name": "Upper-Body Mobility",
+            "muscle_group": "Mobility",
+            "equipment": "None",
+            "difficulty": "Beginner",
+            "is_timed": true,
+            "setup_instructions": "Set up the equipment securely and choose a light starting weight that lets you use controlled form.",
+            "instructions": "Move through a comfortable full range of motion with control. Stop if you feel sharp pain.",
+            "breathing_technique": "Exhale during the effort and inhale as you return to the starting position.",
+            "common_mistakes": "Using momentum, shortening the range of motion, or increasing the load before form is consistent.",
+            "safety_notes": "Start light, keep the movement controlled, and adjust or stop if anything causes pain.",
+            "image_path": "assets/images/exercises/arm-circles.png"
+        },
+        {
+            "name": "Seated Dumbbell Lateral Raise",
+            "muscle_group": "Shoulders",
+            "equipment": "Dumbbells",
+            "difficulty": "Beginner",
+            "is_timed": false,
+            "setup_instructions": "Set up the equipment securely and choose a light starting weight that lets you use controlled form.",
+            "instructions": "Move through a comfortable full range of motion with control. Stop if you feel sharp pain.",
+            "breathing_technique": "Exhale during the effort and inhale as you return to the starting position.",
+            "common_mistakes": "Using momentum, shortening the range of motion, or increasing the load before form is consistent.",
+            "safety_notes": "Start light, keep the movement controlled, and adjust or stop if anything causes pain.",
+            "image_path": "assets/images/exercises/lateral-raise.png"
+        },
+        {
+            "name": "Machine Chest Fly",
+            "muscle_group": "Chest",
+            "equipment": "Machine",
+            "difficulty": "Beginner",
+            "is_timed": false,
+            "setup_instructions": "Set up the equipment securely and choose a light starting weight that lets you use controlled form.",
+            "instructions": "Move through a comfortable full range of motion with control. Stop if you feel sharp pain.",
+            "breathing_technique": "Exhale during the effort and inhale as you return to the starting position.",
+            "common_mistakes": "Using momentum, shortening the range of motion, or increasing the load before form is consistent.",
+            "safety_notes": "Start light, keep the movement controlled, and adjust or stop if anything causes pain.",
+            "image_path": "assets/images/exercises/pec-deck.png"
+        },
+        {
+            "name": "Dumbbell Hammer Curl",
+            "muscle_group": "Biceps",
+            "equipment": "Dumbbells",
+            "difficulty": "Beginner",
+            "is_timed": false,
+            "setup_instructions": "Set up the equipment securely and choose a light starting weight that lets you use controlled form.",
+            "instructions": "Move through a comfortable full range of motion with control. Stop if you feel sharp pain.",
+            "breathing_technique": "Exhale during the effort and inhale as you return to the starting position.",
+            "common_mistakes": "Using momentum, shortening the range of motion, or increasing the load before form is consistent.",
+            "safety_notes": "Start light, keep the movement controlled, and adjust or stop if anything causes pain.",
+            "image_path": "assets/images/exercises/hammer-curl.png"
+        },
+        {
+            "name": "Dumbbell Overhead Tricep Extension (Unilateral)",
+            "muscle_group": "Triceps",
+            "equipment": "Dumbbells",
+            "difficulty": "Beginner",
+            "is_timed": false,
+            "setup_instructions": "Set up the equipment securely and choose a light starting weight that lets you use controlled form.",
+            "instructions": "Move through a comfortable full range of motion with control. Stop if you feel sharp pain.",
+            "breathing_technique": "Exhale during the effort and inhale as you return to the starting position.",
+            "common_mistakes": "Using momentum, shortening the range of motion, or increasing the load before form is consistent.",
+            "safety_notes": "Start light, keep the movement controlled, and adjust or stop if anything causes pain.",
+            "image_path": "assets/images/exercises/one-arm-dumbbell-triceps-extension.png"
+        },
+        {
+            "name": "Hack Squat",
+            "muscle_group": "Quads",
+            "equipment": "Machine",
+            "difficulty": "Beginner",
+            "is_timed": false,
+            "setup_instructions": "Set up the equipment securely and choose a light starting weight that lets you use controlled form.",
+            "instructions": "Move through a comfortable full range of motion with control. Stop if you feel sharp pain.",
+            "breathing_technique": "Exhale during the effort and inhale as you return to the starting position.",
+            "common_mistakes": "Using momentum, shortening the range of motion, or increasing the load before form is consistent.",
+            "safety_notes": "Start light, keep the movement controlled, and adjust or stop if anything causes pain.",
+            "image_path": "assets/images/exercises/hack-squat.png"
+        },
+        {
+            "name": "45-Degree Leg Press",
+            "muscle_group": "Legs",
+            "equipment": "Machine",
+            "difficulty": "Beginner",
+            "is_timed": false,
+            "setup_instructions": "Set up the equipment securely and choose a light starting weight that lets you use controlled form.",
+            "instructions": "Move through a comfortable full range of motion with control. Stop if you feel sharp pain.",
+            "breathing_technique": "Exhale during the effort and inhale as you return to the starting position.",
+            "common_mistakes": "Using momentum, shortening the range of motion, or increasing the load before form is consistent.",
+            "safety_notes": "Start light, keep the movement controlled, and adjust or stop if anything causes pain.",
+            "image_path": "assets/images/exercises/leg-press.png"
+        },
+        {
+            "name": "Dumbbell Stiff Leg Deadlift",
+            "muscle_group": "Hamstrings",
+            "equipment": "Dumbbells",
+            "difficulty": "Beginner",
+            "is_timed": false,
+            "setup_instructions": "Set up the equipment securely and choose a light starting weight that lets you use controlled form.",
+            "instructions": "Move through a comfortable full range of motion with control. Stop if you feel sharp pain.",
+            "breathing_technique": "Exhale during the effort and inhale as you return to the starting position.",
+            "common_mistakes": "Using momentum, shortening the range of motion, or increasing the load before form is consistent.",
+            "safety_notes": "Start light, keep the movement controlled, and adjust or stop if anything causes pain.",
+            "image_path": "assets/images/exercises/dumbbell-romanian-deadlift.png"
+        },
+        {
+            "name": "Lying Leg Curl",
+            "muscle_group": "Hamstrings",
+            "equipment": "Machine",
+            "difficulty": "Beginner",
+            "is_timed": false,
+            "setup_instructions": "Set up the equipment securely and choose a light starting weight that lets you use controlled form.",
+            "instructions": "Move through a comfortable full range of motion with control. Stop if you feel sharp pain.",
+            "breathing_technique": "Exhale during the effort and inhale as you return to the starting position.",
+            "common_mistakes": "Using momentum, shortening the range of motion, or increasing the load before form is consistent.",
+            "safety_notes": "Start light, keep the movement controlled, and adjust or stop if anything causes pain.",
+            "image_path": "assets/images/exercises/lying-leg-curl.png"
+        },
+        {
+            "name": "Smith Machine Calf Raise",
+            "muscle_group": "Calves",
+            "equipment": "Smith Machine",
+            "difficulty": "Beginner",
+            "is_timed": false,
+            "setup_instructions": "Set up the equipment securely and choose a light starting weight that lets you use controlled form.",
+            "instructions": "Move through a comfortable full range of motion with control. Stop if you feel sharp pain.",
+            "breathing_technique": "Exhale during the effort and inhale as you return to the starting position.",
+            "common_mistakes": "Using momentum, shortening the range of motion, or increasing the load before form is consistent.",
+            "safety_notes": "Start light, keep the movement controlled, and adjust or stop if anything causes pain.",
+            "image_path": "assets/images/exercises/standing-calf-raise.png"
+        },
+        {
+            "name": "Seated Bench Knee Tucks",
+            "muscle_group": "Core",
+            "equipment": "Bench",
+            "difficulty": "Beginner",
+            "is_timed": false,
+            "setup_instructions": "Set up the equipment securely and choose a light starting weight that lets you use controlled form.",
+            "instructions": "Move through a comfortable full range of motion with control. Stop if you feel sharp pain.",
+            "breathing_technique": "Exhale during the effort and inhale as you return to the starting position.",
+            "common_mistakes": "Using momentum, shortening the range of motion, or increasing the load before form is consistent.",
+            "safety_notes": "Start light, keep the movement controlled, and adjust or stop if anything causes pain.",
+            "image_path": "assets/images/exercises/seated-knee-tuck.png"
+        }
+    ],
+    "nutrition": {
+        "targets": [
+            {
+                "label": "Protein",
+                "value": "100–120 g / day",
+                "hint": "About 1.6–1.8 g per kg of your body weight. This builds muscle while you stay lean."
+            },
+            {
+                "label": "Water",
+                "value": "8–10 glasses",
+                "hint": "Around 2 liters a day. Skip soft drinks, 3-in-1 coffee, and milk tea."
+            },
+            {
+                "label": "Calories",
+                "value": "~2,000–2,300 kcal",
+                "hint": "You are at a healthy weight, so eat around maintenance — do not crash-diet."
+            }
+        ],
+        "meals": [
+            {
+                "name": "Breakfast",
+                "items": [
+                    "2 boiled eggs",
+                    "1 cup rice (or 2 pandesal)",
+                    "1 saba banana"
+                ],
+                "cost": "~₱30–40"
+            },
+            {
+                "name": "Lunch",
+                "items": [
+                    "1 cup rice",
+                    "Palm-size tilapia or chicken thigh",
+                    "1 cup kangkong or pechay"
+                ],
+                "cost": "~₱65–85"
+            },
+            {
+                "name": "Snack",
+                "items": [
+                    "1 boiled egg or a small handful of peanuts",
+                    "1 banana"
+                ],
+                "cost": "~₱15–20"
+            },
+            {
+                "name": "Dinner",
+                "items": [
+                    "1 cup rice",
+                    "1 cup monggo with tofu or a little pork",
+                    "1 cup sautéed vegetables"
+                ],
+                "cost": "~₱55–75"
+            }
+        ],
+        "foods": {
+            "Protein": [
+                {
+                    "name": "Eggs",
+                    "price": "~₱8–10 each"
+                },
+                {
+                    "name": "Chicken thigh / leg quarter",
+                    "price": "~₱170–200 / kg"
+                },
+                {
+                    "name": "Tilapia",
+                    "price": "~₱140–180 / kg"
+                },
+                {
+                    "name": "Galunggong",
+                    "price": "~₱150–200 / kg"
+                },
+                {
+                    "name": "Canned sardines",
+                    "price": "~₱25–30 / can"
+                },
+                {
+                    "name": "Tofu (tokwa)",
+                    "price": "~₱15–20 / block"
+                },
+                {
+                    "name": "Monggo (mung beans)",
+                    "price": "~₱80–100 / kg dry"
+                }
+            ],
+            "Carbs": [
+                {
+                    "name": "Rice",
+                    "price": "~₱45–55 / kg"
+                },
+                {
+                    "name": "Kamote (sweet potato)",
+                    "price": "~₱40–60 / kg"
+                },
+                {
+                    "name": "Saba banana",
+                    "price": "~₱40–60 / kg"
+                },
+                {
+                    "name": "Rolled oats",
+                    "price": "~₱120–160 / kg"
+                },
+                {
+                    "name": "Pandesal",
+                    "price": "~₱2–3 each"
+                }
+            ],
+            "Vegetables": [
+                {
+                    "name": "Kangkong",
+                    "price": "~₱20–30 / bundle"
+                },
+                {
+                    "name": "Pechay",
+                    "price": "~₱25–35 / bundle"
+                },
+                {
+                    "name": "Malunggay",
+                    "price": "cheap or free if homegrown"
+                },
+                {
+                    "name": "Talong (eggplant)",
+                    "price": "~₱40–60 / kg"
+                },
+                {
+                    "name": "Sitaw (string beans)",
+                    "price": "~₱50–70 / kg"
+                },
+                {
+                    "name": "Carrots",
+                    "price": "~₱80–120 / kg"
+                }
+            ],
+            "Fats": [
+                {
+                    "name": "Peanut butter",
+                    "price": "~₱120–180 / jar"
+                },
+                {
+                    "name": "Egg yolks",
+                    "price": "already counted with the eggs"
+                },
+                {
+                    "name": "Coconut milk",
+                    "price": "~₱25–40 / pack"
+                },
+                {
+                    "name": "A little cooking oil",
+                    "price": "you already have this"
+                }
+            ]
+        },
+        "tips": [
+            "Plate rule: fill ¼ with protein, ¼ with rice or carbs, and ½ with vegetables.",
+            "Do not cut rice completely — just keep it to about 1 cup per meal.",
+            "The cheapest fat-loss habit is drinking water instead of soft drinks and sugary coffee.",
+            "Eat protein at every meal — eggs, fish, chicken, monggo, or tofu.",
+            "Weigh yourself once a week, in the morning before eating. If it creeps up for 2+ weeks, trim the rice a little; if you feel weak, add a bit more.",
+            "Do not skip meals or crash diet — your goal is muscle and definition, not starvation."
+        ]
+    },
+    "routine_revision": 2,
+    "profile": {
+        "goal": "Lean V-shaped physique",
+        "weight_kg": 65,
+        "height_cm": 177
+    }
+}

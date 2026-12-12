@@ -1,0 +1,46 @@
+name: Build unsigned Gymni iOS IPA
+
+on:
+  push:
+    branches:
+      - codex/ios-cloud-build
+    paths:
+      - '.github/workflows/ios-unsigned.yml'
+      - 'mobile/**'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.3'
+          channel: stable
+          cache: true
+      - name: Install packages
+        working-directory: mobile
+        run: flutter pub get
+      - name: Analyze
+        working-directory: mobile
+        run: flutter analyze
+      - name: Test
+        working-directory: mobile
+        run: flutter test
+      - name: Build without signing
+        working-directory: mobile
+        run: flutter build ios --release --no-codesign
+      - name: Package IPA for signing on Windows
+        working-directory: mobile
+        run: |
+          mkdir -p build/ios/ipa/Payload
+          cp -R build/ios/iphoneos/Runner.app build/ios/ipa/Payload/
+          cd build/ios/ipa
+          zip -qry gymni-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gymni-unsigned-ios
+          path: mobile/build/ios/ipa/gymni-unsigned.ipa
+          if-no-files-found: error
