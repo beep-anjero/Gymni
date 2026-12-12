@@ -1,0 +1,57 @@
+workflows:
+  gymni-ios-unsigned:
+    name: Gymni iOS unsigned IPA for Windows signing
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Install Flutter packages
+        script: cd mobile && flutter pub get
+      - name: Analyze and test
+        script: cd mobile && flutter analyze && flutter test
+      - name: Compile iOS without signing
+        script: cd mobile && flutter build ios --release --no-codesign
+      - name: Package unsigned IPA
+        script: |
+          cd mobile
+          mkdir -p build/ios/ipa/Payload
+          cp -R build/ios/iphoneos/Runner.app build/ios/ipa/Payload/
+          cd build/ios/ipa
+          zip -qry gymni-unsigned.ipa Payload
+          rm -rf Payload
+    artifacts:
+      - mobile/build/ios/ipa/gymni-unsigned.ipa
+      - /tmp/xcodebuild_logs/*.log
+
+  gymni-ios-testflight:
+    name: Gymni iOS TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 120
+    integrations:
+      app_store_connect: gymni-app-store-connect
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: local.gymni.gymni
+    scripts:
+      - name: Install Flutter packages
+        script: cd mobile && flutter pub get
+      - name: Analyze and test
+        script: cd mobile && flutter analyze && flutter test
+      - name: Apply signing profiles
+        script: cd mobile && xcode-project use-profiles
+      - name: Build signed IPA
+        script: cd mobile && flutter build ipa --release --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - mobile/build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
