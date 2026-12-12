@@ -18,6 +18,7 @@ class ExerciseSeeder extends Seeder
             'Shoulder Press Machine' => 'Machine Shoulder Press',
             'Leg Press' => 'Seated Leg Press',
             'Standing Calf Raise' => 'Seated Calf Raise',
+            'Plank' => 'Planks',
         ] as $oldName => $newName) {
             if (! Exercise::where('name', $newName)->exists()) {
                 Exercise::where('name', $oldName)->update(['name' => $newName]);
@@ -206,7 +207,7 @@ class ExerciseSeeder extends Seeder
                 'safety_notes' => 'Keep your neck and shoulders relaxed on the floor throughout.',
             ],
             [
-                'name' => 'Plank',
+                'name' => 'Planks',
                 'muscle_group' => 'Core',
                 'equipment' => 'Bodyweight',
                 'difficulty' => 'Beginner',
@@ -256,6 +257,8 @@ class ExerciseSeeder extends Seeder
         ];
 
         $additionalExercises = [
+            ['Cable Face Pulls', 'Rear Delts / Upper Back', 'Cable Machine'],
+            ['Preacher Curl', 'Biceps', 'Preacher Bench'],
             ['Incline Machine Chest Press', 'Chest', 'Machine'],
             ['Straight-Arm Pulldown', 'Back', 'Cable Machine'],
             ['Cable Lateral Raise', 'Shoulders', 'Cable Machine'],
@@ -311,7 +314,7 @@ class ExerciseSeeder extends Seeder
             'Incline Push-ups' => 'images/exercises/incline-push-ups.png',
             'Dumbbell Rows' => 'images/exercises/dumbbell-rows.png',
             'Glute Bridges' => 'images/exercises/glute-bridges.png',
-            'Plank' => 'images/exercises/plank.png',
+            'Planks' => 'images/exercises/plank.png',
             'Dead Bug' => 'images/exercises/dead-bug.png',
             'Bird Dog' => 'images/exercises/bird-dog.png',
             'Recovery Walk' => 'images/exercises/recovery-walk.png',

@@ -241,6 +241,10 @@ class WorkoutController extends Controller
 
     private function warmupFor(WorkoutDay $day): array
     {
+        if (in_array($day->day_type, ['push', 'pull', 'legs', 'upper', 'lower', 'recovery', 'rest'], true)) {
+            return [];
+        }
+
         $routines = [
             'Monday' => [
                 ['Treadmill Walk', 1, '5 minutes: easy-to-brisk pace', 0],
@@ -299,8 +303,8 @@ class WorkoutController extends Controller
     {
         $routines = [
             'Monday' => ['3–5 minutes of easy walking, then 30 seconds each of doorway chest stretch, lat stretch, and cross-body shoulder stretch per side.'],
-            'Tuesday' => ['3–5 minutes of easy walking, then 30 seconds each of standing quad stretch, hamstring stretch, calf stretch, and kneeling hip-flexor stretch per side.'],
-            'Wednesday' => ['3 minutes of very easy walking or cycling, then 30 seconds each of child’s pose, doorway chest stretch, and open-book rotation per side.'],
+            'Tuesday' => ['3–5 minutes of easy walking, then gentle upper-back and lat stretches.'],
+            'Wednesday' => ['3–5 minutes of easy walking, then 30 seconds each of standing quad stretch, hamstring stretch, calf stretch, and kneeling hip-flexor stretch per side.'],
             'Thursday' => ['3–5 minutes of easy walking, then 30 seconds each of doorway chest stretch, upper-back hug stretch, and overhead tricep/lat stretch per side.'],
             'Friday' => ['3–5 minutes of easy walking, then 30 seconds each of hamstring stretch, figure-four glute stretch, calf stretch, and kneeling hip-flexor stretch per side.'],
             'Saturday' => ['3 minutes of very easy walking or cycling, then 30 seconds each of child’s pose, figure-four glute stretch, and gentle neck stretch per side.'],
