@@ -14,21 +14,18 @@ flutter run
 
 For an Android installation package, run `flutter build apk --debug`.
 The package is written to `build/app/outputs/flutter-apk/app-debug.apk`.
-iOS builds run on Codemagic's hosted Mac using the repository-root `codemagic.yaml`.
-The `gymni-ios-unsigned` workflow creates an unsigned IPA that can be signed and installed on an iPhone from Windows with a free Apple ID using a sideloading tool.
+iOS builds run on a GitHub Actions hosted Mac using `.github/workflows/ios-unsigned.yml`.
+The workflow creates an unsigned IPA that can be signed and installed on an iPhone from Windows with a free Apple ID using a sideloading tool.
 Free signing expires after seven days, so the app must be refreshed or reinstalled periodically.
-The optional `gymni-ios-testflight` workflow signs and uploads an IPA to TestFlight if an Apple Developer Program membership is added later.
 
 ## Install on iPhone from Windows with a free Apple ID
 
-1. Connect this GitHub repository to Codemagic. The `mobile/` directory and root `codemagic.yaml` must be committed and pushed so Codemagic can read them.
-2. Run `gymni-ios-unsigned` in Codemagic and download its `gymni-unsigned.ipa` artifact.
+1. Open the **Build unsigned Gymni iOS IPA** workflow under this repository's GitHub **Actions** tab. Run it on the `codex/ios-cloud-build` branch and download the `gymni-unsigned-ios` artifact after it succeeds.
+2. Unzip the downloaded artifact to obtain `gymni-unsigned.ipa`.
 3. On Windows, use a sideloading tool that signs the IPA with your free Apple ID and installs it on a connected iPhone. Follow that tool's current setup instructions for Apple device drivers, account authentication, Developer Mode, and trusting the app.
 4. Refresh or reinstall the app before the free signing period expires. Keep the same bundle ID so the app's local workout data can remain on the device.
 
-For TestFlight later, create an App Store Connect app with bundle ID `local.gymni.gymni`, connect an API key to Codemagic under the name `gymni-app-store-connect`, and configure Apple distribution signing for that ID.
-
-Apple credentials and private keys belong in Codemagic's secure integration settings, never in this repository.
+Never put Apple credentials or private keys in this repository.
 
 ## Current functionality
 
