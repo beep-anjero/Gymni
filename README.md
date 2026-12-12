@@ -5,8 +5,8 @@ A personal fitness companion built with Laravel. Gymni guides gym workouts, teac
 ## Features
 
 - **Dashboard** — today's workout, current weight, weekly progress, and recent activity.
-- **Weekly workout plan** — a beginner-friendly 4-day schedule (Upper, Lower, Full Body, Cardio & Core) with recovery and rest days.
-- **Exercise library** — 19 exercises with setup steps, instructions, breathing technique, common mistakes, and safety notes.
+- **Weekly workout plan** — 5-day PPL × UL (Push, Pull, Legs, Upper, Lower), six exercises per lifting day, Saturday active recovery, and Sunday full rest.
+- **Exercise library** — setup steps, instructions, breathing technique, common mistakes, and safety notes for the planned movements.
 - **Active workout tracker** — log each set (weight × reps, or minutes/seconds for timed moves), undo mistakes, run a rest timer, and finish or discard sessions.
 - **Workout history** — review every completed session in detail.
 - **Progress** — log body weight and see strength gains per exercise (best vs. latest weight).

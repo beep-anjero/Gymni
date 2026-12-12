@@ -23,6 +23,8 @@ class WorkoutWarmupTest extends TestCase
             ExerciseSeeder::class,
             WorkoutPlanSeeder::class,
         ]);
+        // Legacy workout types retain their existing warm-up behavior.
+        WorkoutDay::where('day_name', 'Monday')->update(['day_type' => 'upper_body']);
     }
 
     public function test_starting_a_workout_adds_warmup_sets_before_working_sets(): void
@@ -44,7 +46,7 @@ class WorkoutWarmupTest extends TestCase
 
         $this->assertDatabaseHas('workout_sets', [
             'workout_session_id' => $session->id,
-            'exercise_id' => Exercise::where('name', 'Wide-Grip Lat Pulldown (Overhand Grip)')->firstOrFail()->id,
+            'exercise_id' => Exercise::where('name', 'Incline Machine Chest Press')->firstOrFail()->id,
             'is_warmup' => 0,
         ]);
 

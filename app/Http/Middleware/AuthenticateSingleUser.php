@@ -22,8 +22,8 @@ class AuthenticateSingleUser
                 'email' => 'anjelo@gymni.local',
                 'password' => Hash::make('password'),
                 'email_verified_at' => now(),
-                'height_cm' => 175,
-                'goal' => 'Slim physique with visible muscle definition',
+                'height_cm' => 177,
+                'goal' => 'Lean V-shaped physique (65 kg, 177 cm)',
             ]);
 
             Auth::login($user);

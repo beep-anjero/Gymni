@@ -92,7 +92,7 @@ class WorkoutPlanTest extends TestCase
     {
         $monday = WorkoutDay::where('day_name', 'Monday')->first();
         $plan = $monday->workoutDayExercises()->orderBy('order')->skip(1)->first();
-        $latPulldown = Exercise::where('name', 'Wide-Grip Lat Pulldown (Overhand Grip)')->first();
+        $latPulldown = Exercise::where('name', 'Incline Machine Chest Press')->first();
 
         $response = $this->actingAs($this->user())->patch(
             "/plan/days/{$monday->id}/exercises/{$plan->id}",
@@ -122,7 +122,7 @@ class WorkoutPlanTest extends TestCase
         $this->assertDatabaseMissing('workout_day_exercises', ['id' => $first->id]);
 
         $orders = $monday->workoutDayExercises()->orderBy('order')->pluck('order')->all();
-        $this->assertSame(range(1, 6), $orders);
+        $this->assertSame(range(1, 5), $orders);
     }
 
     public function test_existing_exercise_can_be_added(): void

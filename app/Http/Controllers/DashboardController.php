@@ -47,7 +47,7 @@ class DashboardController extends Controller
             ->where('completed_at', '>=', $weekStart)
             ->count();
 
-        $weeklyTarget = 4;
+        $weeklyTarget = 5;
 
         $recentSessions = WorkoutSession::with('workoutDay')
             ->where('user_id', auth()->id())

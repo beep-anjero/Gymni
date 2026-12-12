@@ -8,6 +8,11 @@
 
     @php
         $dayTypeLabels = [
+            'push' => 'Push',
+            'pull' => 'Pull',
+            'legs' => 'Legs',
+            'upper' => 'Upper',
+            'lower' => 'Lower',
             'upper_body' => 'Upper Body',
             'lower_body' => 'Lower Body',
             'recovery' => 'Recovery',

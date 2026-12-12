@@ -18,7 +18,8 @@ class WorkoutPlanController extends Controller
             ->orderBy('sort_order')
             ->get();
 
-        $exercises = Exercise::orderBy('name')->get();
+        $allowedNames = collect(config('workout.days'))->pluck('exercises')->flatten(1)->pluck('name')->unique();
+        $exercises = Exercise::whereIn('name', $allowedNames)->orderBy('name')->get();
 
         return view('plan', compact('days', 'exercises'));
     }

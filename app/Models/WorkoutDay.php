@@ -22,13 +22,18 @@ class WorkoutDay extends Model
     public function getTypeLabelAttribute(): string
     {
         return match ($this->day_type) {
+            'push' => 'Push',
+            'pull' => 'Pull',
+            'legs' => 'Legs',
+            'upper' => 'Upper',
+            'lower' => 'Lower',
             'upper_body' => 'Upper Body',
             'lower_body' => 'Lower Body',
-            'recovery' => 'Recovery',
+            'recovery' => 'Active recovery',
             'full_body' => 'Full Body',
             'cardio_core' => 'Cardio & Core',
             'optional' => 'Optional',
-            'rest' => 'Rest',
+            'rest' => 'Full rest',
             default => ucfirst(str_replace('_', ' ', $this->day_type)),
         };
     }
